@@ -831,6 +831,7 @@
 
 .land-actions { position: relative; display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 8px; }
 .land-actions .ob-btn { min-height: 56px; padding: 12px 28px; font-size: 17px; }
+.land-actions > .ob-btn { min-width: 0; padding-inline: clamp(14px, 4vw, 28px); }
 .land-actions .ob-btn.quiet { background: #ffffffcc; backdrop-filter: blur(12px); }
 .land-note-small { font-size: 13px; color: var(--ink2); }
 .land-form strong { font-size: 16px; font-weight: 600; }
