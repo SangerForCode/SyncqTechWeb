@@ -833,7 +833,6 @@
 .land-actions .ob-btn { min-height: 56px; padding: 12px 28px; font-size: 17px; }
 .land-actions .ob-btn.quiet { background: #ffffffcc; backdrop-filter: blur(12px); }
 .land-note-small { font-size: 13px; color: var(--ink2); }
-.land-form { position: absolute; left: 50%; top: calc(100% + 12px); z-index: 10; translate: -50% 0; display: grid; gap: 12px; width: 340px; padding: 20px; border-radius: 24px; background: #fff; box-shadow: 0 24px 60px -20px #0e172680; text-align: left; animation: ob-in .22s var(--ease) both; }
 .land-form strong { font-size: 16px; font-weight: 600; }
 .land-form .ob-field input { min-height: 48px; border: 1px solid var(--line2); border-radius: 100px; padding: 8px 18px; background: #fff; }
 .land-form .ob-btn { width: 100%; min-height: 48px; font-size: 16px; }
@@ -876,17 +875,24 @@
 body { margin: 0; background: #f4f6fa; }
 dialog.land-form {
   position: fixed;
-  inset: 0;
-  margin: auto;
-  translate: none;
-  width: min(340px, calc(100vw - 32px));
-  height: fit-content;
+  inset: 50% auto auto 50%;
+  transform: translate(-50%, -50%);
+  margin: 0;
+  display: block;
+  box-sizing: border-box;
+  width: min(336px, calc(100vw - 32px));
+  height: auto;
+  padding: 18px;
+  border-radius: 20px;
+  background: white;
+  box-shadow: 0 18px 50px -20px #0e172680;
+  text-align: left;
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   border: 0;
 }
 dialog.land-form:not([open]), .land-form [hidden] { display: none; }
 .land-form::backdrop { background: #10182866; }
-#contact-form { display: grid; gap: 12px; }
+#contact-form { display: grid; gap: 10px; margin-top: 10px; }
 #contact-form[hidden], #contact-error:empty { display: none; }
 .land-form textarea { font: inherit; border: 1px solid var(--line2); border-radius: 12px; padding: 10px; resize: vertical; }
