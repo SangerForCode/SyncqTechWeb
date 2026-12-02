@@ -879,7 +879,8 @@ dialog.land-form {
   inset: 0;
   margin: auto;
   translate: none;
-  width: min(380px, calc(100vw - 32px));
+  width: min(340px, calc(100vw - 32px));
+  height: fit-content;
   max-height: calc(100dvh - 32px);
   overflow-y: auto;
   border: 0;
