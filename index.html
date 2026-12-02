@@ -3,1054 +3,125 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>SyncQ Events — Your Entire Event. One Link.</title>
-  <meta name="description" content="SyncQ turns your event into a branded web app — interactive maps, live schedules, and instant announcements. Attendees scan a QR code and they're in. Nothing to install.">
-  <meta property="og:type" content="website">
-  <meta property="og:site_name" content="SyncQ Events">
-  <meta property="og:title" content="SyncQ Events — Your Entire Event. One Link.">
-  <meta property="og:description" content="SyncQ turns your event into a branded web app — interactive maps, live schedules, and instant announcements. Nothing to install.">
-  <meta property="og:image" content="https://syncqtech.com/images/logo.png">
-  <meta name="twitter:card" content="summary">
-  <link rel="icon" type="image/png" href="images/favicon.png">
-  <script src="https://cdn.tailwindcss.com/3.4.17"></script>
-  <script src="js/vendor/lucide.min.js"></script>
+  <title>SyncQ | Give your event its own app</title>
+  <meta name="description" content="Give your event its own app in 5 minutes. QR passes, gate check-in, schedule and announcements, with your name, logo and look.">
+  <link rel="icon" href="images/favicon.png">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
-  <script src="js/tailwind-config.js"></script>
-  <link rel="stylesheet" href="css/shared.css">
-  <link rel="stylesheet" href="css/index.css">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@1&family=Inter:wght@400;500;600;700&family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,600&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Nunito+Sans:wght@600;700;800&family=Unbounded:wght@800;900&family=Space+Grotesk:wght@500;700&display=swap">
+  <link rel="stylesheet" href="assets/styles.css">
 </head>
-<body class="bg-ivory text-bark paper-grain overflow-x-hidden">
-
-  <div id="scroll-progress"></div>
-
-  <!-- Toast Container -->
-  <div id="toast-container" class="fixed top-24 right-6 z-[10000] flex flex-col gap-3"></div>
-
-  <!-- NAVBAR -->
-  <nav id="navbar" class="fixed top-4 left-1/2 -translate-x-1/2 z-50 w-[calc(100%-2rem)] transition-all duration-500">
-    <div id="navbar-shell" class="floating-nav-shell w-full max-w-full md:w-max md:max-w-max mx-auto rounded-[2rem] md:rounded-full px-3 py-2 overflow-hidden">
-      <div class="flex items-center justify-between gap-2">
-        <a href="#" class="flex items-center gap-2.5 min-w-0 flex-1">
-          <div class="w-11 h-11 flex items-center justify-center shrink-0 overflow-hidden">
-            <img src="images/logo2.png" alt="SyncQ Events logo" class="w-full h-full object-contain" />
-          </div>
-          <span class="font-serif text-[1.25rem] sm:text-[1.9rem] font-semibold text-bark tracking-tight whitespace-nowrap truncate px-1 sm:px-2 pr-2 sm:pr-4">SyncQ <span class="text-gold">Events</span></span>
-        </a>
-        <div class="hidden md:flex items-center gap-1">
-          <a href="#features" class="nav-link text-sm font-medium px-4 py-2.5 rounded-full tracking-[0.16em] uppercase">Features</a>
-          <a href="#maps" class="nav-link text-sm font-medium px-4 py-2.5 rounded-full tracking-[0.16em] uppercase">Maps</a>
-          <a href="#schedule" class="nav-link text-sm font-medium px-4 py-2.5 rounded-full tracking-[0.16em] uppercase">Schedule</a>
-          <a href="faq.html" class="nav-link text-sm font-medium px-4 py-2.5 rounded-full tracking-[0.16em] uppercase">FAQ</a>
-          <a href="careers.html" class="nav-link text-sm font-medium px-4 py-2.5 rounded-full tracking-[0.16em] uppercase">Careers</a>
-        </div>
-        <div class="hidden md:flex items-center gap-2">
-          <a href="#early-access" class="ml-1 bg-bark text-ivory text-sm font-medium px-6 xl:px-5 py-3 rounded-full btn-pop btn-shine hover:bg-bark-light hover:shadow-lg hover:shadow-bark/20 transition-all duration-300 tracking-[0.16em] uppercase">Get Early Access</a>
-          <a href="https://nova.syncqtech.com" class="hidden xl:inline-flex items-center ring-1 ring-inset ring-terra/60 text-terra-dark text-sm font-medium px-5 py-3 rounded-full btn-pop hover:bg-terra-dark hover:ring-terra-dark hover:text-ivory hover:shadow-lg hover:shadow-terra/20 transition-all duration-300 tracking-[0.16em] uppercase whitespace-nowrap">Join Cohort Nova</a>
-        </div>
-        <button id="mobile-menu-btn" class="md:hidden w-11 h-11 rounded-full text-bark flex items-center justify-center hover:bg-gold/10 transition-colors shrink-0" aria-label="Open menu">
-          <i data-lucide="menu" class="w-5 h-5"></i>
-        </button>
-      </div>
-    </div>
-  </nav>
-
-  <div id="mobile-menu" class="hidden md:hidden fixed inset-0 z-40 bg-ivory px-6 py-8">
-    <div class="flex min-h-full w-full items-center justify-center">
-      <div class="flex w-full max-w-xs flex-col items-center justify-center gap-6 text-center">
-        <a href="#features" class="mobile-link w-full font-serif text-4xl text-bark hover:text-terra transition-colors">Features</a>
-        <a href="#maps" class="mobile-link w-full font-serif text-4xl text-bark hover:text-terra transition-colors">Maps</a>
-        <a href="#schedule" class="mobile-link w-full font-serif text-4xl text-bark hover:text-terra transition-colors">Schedule</a>
-        <a href="faq.html" class="mobile-link w-full font-serif text-4xl text-bark hover:text-terra transition-colors">FAQ</a>
-        <a href="careers.html" class="mobile-link w-full font-serif text-4xl text-bark hover:text-terra transition-colors">Careers</a>
-        <a href="#early-access" class="mt-3 inline-flex w-full items-center justify-center bg-bark text-ivory text-sm font-medium px-8 py-3.5 rounded-full hover:bg-bark-light transition-colors">Get Early Access</a>
-        <a href="https://nova.syncqtech.com" class="-mt-3 inline-flex w-full items-center justify-center ring-1 ring-inset ring-terra/60 text-terra-dark text-sm font-medium px-8 py-3.5 rounded-full hover:bg-terra-dark hover:ring-terra-dark hover:text-ivory transition-colors">Join Cohort Nova</a>
-      </div>
-    </div>
+<body>
+<div class="ob summit land">
+<section class="land-first">
+<section class="land-hero">
+<h1>Give <em>your event<svg class="land-under" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path pathLength="1" d="M3 8C40 2 80 11 120 6s60-3 77 1"></path></svg></em> its own app <em class="land-hl">in 5 minutes</em></h1>
+<div class="land-actions">
+<button type="button" class="ob-btn" id="contact-open" aria-haspopup="dialog">Contact us</button>
+<dialog class="land-form" id="contact-dialog" aria-labelledby="contact-heading">
+  <div class="land-form-row">
+    <strong id="contact-heading">Tell us about your event</strong>
+    <button type="button" class="ob-text" aria-label="Close" id="contact-close">✕</button>
   </div>
+  <form id="contact-form">
+    <label class="ob-field">Your name<input name="organizer" autocomplete="name" maxlength="120" required></label>
+    <label class="ob-field">Event name<input name="event" maxlength="160" required></label>
+    <label class="ob-field">Email or phone number<input name="contact" maxlength="254" required></label>
+    <label class="ob-field">Message (optional)<textarea name="message" maxlength="1500" rows="2"></textarea></label>
+    <span class="ob-small" id="contact-error" role="alert"></span>
+    <button type="submit" class="ob-btn">Send inquiry</button>
+  </form>
+  <p role="status" id="contact-done" hidden>Thanks for sharing your event details. We’ll be in touch.</p>
+</dialog>
+</div>
+</section>
 
-  <!-- HERO -->
-  <section class="min-h-screen flex items-center pt-20 relative overflow-hidden">
-    <div class="animate-drift absolute top-32 left-10 w-72 h-72 bg-tea/15 rounded-full blur-[100px]"></div>
-    <div class="animate-drift-slow absolute bottom-20 right-20 w-96 h-96 bg-gold/10 rounded-full blur-[120px]"></div>
-    <div class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[600px] h-[600px] bg-terra/5 rounded-full blur-[150px]"></div>
-    <div class="max-w-7xl mx-auto px-6 w-full grid lg:grid-cols-2 gap-12 lg:gap-16 items-center py-16">
-      <div class="space-y-8">
-        <div class="reveal">
-          <span class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-gold-dark bg-gold/10 px-4 py-2 rounded-full border border-gold/20">
-            <span class="w-1.5 h-1.5 bg-gold rounded-full animate-pulse"></span>
-            Now in Early Access
-          </span>
-        </div>
-        <h1 class="reveal reveal-delay-1 font-serif text-5xl md:text-6xl lg:text-7xl font-light text-bark leading-[1.08] tracking-tight">
-          Your Entire Event.<br><span class="hero-underline font-semibold text-terra">One Link.</span>
-        </h1>
-        <p class="reveal reveal-delay-2 text-lg md:text-xl text-bark-lighter leading-relaxed max-w-lg font-light">
-          SyncQ turns your event into a branded web app — interactive maps, live schedules, and instant announcements. Attendees scan a QR code and they're in. <span class="font-medium text-bark">Nothing to install.</span>
-        </p>
-        <div class="reveal reveal-delay-2 flex items-baseline gap-2.5 text-lg md:text-xl">
-          <span class="text-bark-lighter font-light">One link for</span>
-          <span class="word-rotator font-serif text-2xl md:text-3xl font-semibold text-terra">
-            <span>venue maps</span>
-            <span>live schedules</span>
-            <span>announcements</span>
-            <span>photo galleries</span>
-            <span>everything</span>
-            <span>venue maps</span>
-          </span>
-        </div>
-        <div class="reveal reveal-delay-3 flex flex-wrap items-center gap-4">
-          <a href="#early-access" data-magnetic class="group bg-bark text-ivory text-base font-medium px-8 py-4 rounded-full btn-pop btn-shine hover:shadow-xl hover:shadow-bark/20 flex items-center gap-2">
-            Join the Waitlist
-            <i data-lucide="arrow-right" class="w-4 h-4 transition-transform group-hover:translate-x-1"></i>
-          </a>
-          <a href="#features" class="text-sm font-medium text-bark-lighter hover:text-bark transition-colors flex items-center gap-2 px-4 py-4">
-            <i data-lucide="play-circle" class="w-5 h-5 text-gold"></i>
-            See it in action
-          </a>
-        </div>
-        <div class="reveal reveal-delay-4 flex items-center gap-6 pt-2">
-          <div class="flex -space-x-3">
-            <div class="w-10 h-10 rounded-full bg-terra/20 border-2 border-ivory flex items-center justify-center text-xs font-medium text-terra-dark">PS</div>
-            <div class="w-10 h-10 rounded-full bg-tea/20 border-2 border-ivory flex items-center justify-center text-xs font-medium text-tea-dark">AM</div>
-            <div class="w-10 h-10 rounded-full bg-gold/20 border-2 border-ivory flex items-center justify-center text-xs font-medium text-gold-dark">SK</div>
-          </div>
-          <div>
-            <p class="text-sm font-medium text-bark">50+ organizers</p>
-            <p class="text-xs text-bark-lighter">already on the waitlist</p>
-          </div>
-        </div>
-      </div>
-      <div id="hero-phone-zone" class="reveal reveal-delay-2 flex justify-center lg:justify-end" style="perspective:1200px">
-        <div class="animate-float">
-          <div id="hero-phone" class="relative w-[280px] h-[570px] bg-bark rounded-[3rem] p-3 phone-shadow">
-            <div class="absolute -right-[2px] top-28 w-[3px] h-8 bg-bark-lighter rounded-l"></div>
-            <div class="absolute -left-[2px] top-24 w-[3px] h-12 bg-bark-lighter rounded-r"></div>
-            <div class="absolute -left-[2px] top-40 w-[3px] h-12 bg-bark-lighter rounded-r"></div>
-            <div class="w-full h-full bg-ivory rounded-[2.4rem] overflow-hidden relative">
-              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-28 h-7 bg-bark rounded-b-2xl z-10"></div>
-              <div id="phone-notif" class="phone-notif absolute top-9 left-3 right-3 z-20 rounded-2xl bg-bark/95 px-3 py-2.5 flex items-center gap-2.5 shadow-lg shadow-bark/30 pointer-events-none">
-                <div class="w-7 h-7 rounded-lg bg-gold/20 flex items-center justify-center shrink-0"><i data-lucide="bell" class="w-3.5 h-3.5 text-gold"></i></div>
-                <div class="min-w-0">
-                  <p id="phone-notif-title" class="text-[9px] font-semibold text-ivory truncate">Pizza has arrived!</p>
-                  <p id="phone-notif-body" class="text-[8px] text-ivory/60 truncate">South Lawn — first 300 people</p>
-                </div>
-              </div>
-              <div class="h-full overflow-hidden">
-                <div class="flex justify-between items-center px-6 py-1.5 text-[10px] text-bark-lighter pt-3">
-                  <span>9:41</span>
-                  <div class="flex gap-1 items-center">
-                    <i data-lucide="signal" class="w-3 h-3"></i>
-                    <i data-lucide="wifi" class="w-3 h-3"></i>
-                    <i data-lucide="battery-full" class="w-3.5 h-3.5"></i>
-                  </div>
-                </div>
-                <div class="px-5 pt-2 pb-3">
-                  <div class="flex items-center justify-between">
-                    <div>
-                      <p class="text-[10px] text-bark-lighter font-medium">Welcome to</p>
-                      <p class="font-serif text-lg font-semibold text-bark leading-tight">Technolympics '26</p>
-                    </div>
-                    <div class="w-8 h-8 rounded-full bg-terra/15 flex items-center justify-center">
-                      <i data-lucide="user" class="w-4 h-4 text-terra"></i>
-                    </div>
-                  </div>
-                </div>
-                <div class="mx-4 rounded-2xl overflow-hidden relative" style="height:140px; background:#0F1629;">
-                  <svg viewBox="0 0 260 140" class="w-full h-full">
-                    <rect width="260" height="140" fill="#0F1629"/>
-                    <rect x="20" y="15" width="100" height="50" rx="6" fill="#1E293B" stroke="#334155" stroke-width="0.8"/>
-                    <text x="70" y="45" text-anchor="middle" fill="#94A3B8" font-size="8" font-family="Inter">MAIN STAGE</text>
-                    <rect x="140" y="15" width="100" height="50" rx="6" fill="#1E293B" stroke="#334155" stroke-width="0.8"/>
-                    <text x="190" y="45" text-anchor="middle" fill="#94A3B8" font-size="7" font-family="Inter">FOOD ZONE</text>
-                    <rect x="20" y="80" width="100" height="45" rx="6" fill="#1E293B" stroke="#334155" stroke-width="0.8"/>
-                    <text x="70" y="107" text-anchor="middle" fill="#94A3B8" font-size="7" font-family="Inter">WORKSHOPS</text>
-                    <rect x="140" y="80" width="100" height="45" rx="6" fill="#1E293B" stroke="#334155" stroke-width="0.8"/>
-                    <text x="190" y="107" text-anchor="middle" fill="#94A3B8" font-size="7" font-family="Inter">RESTROOMS</text>
-                    <circle cx="70" cy="68" r="5" fill="#C9A84C"/>
-                    <circle cx="70" cy="68" r="9" fill="none" stroke="#C9A84C" stroke-width="0.6" class="pulse-ring" opacity="0.5"/>
-                    <circle cx="190" cy="68" r="5" fill="#C67B5C"/>
-                    <circle cx="190" cy="68" r="9" fill="none" stroke="#C67B5C" stroke-width="0.6" class="pulse-ring-delay" opacity="0.5"/>
-                    <circle cx="70" cy="78" r="4" fill="#A8C5A0"/>
-                    <circle cx="190" cy="78" r="4" fill="#A8C5A0"/>
-                  </svg>
-                  <div class="absolute bottom-2 left-3 flex items-center gap-1.5 bg-black/50 backdrop-blur-sm rounded-full px-2.5 py-1">
-                    <span class="w-1.5 h-1.5 bg-tea rounded-full animate-pulse"></span>
-                    <span class="text-[9px] text-white/80 font-medium">Live Venue Map</span>
-                  </div>
-                </div>
-                <div class="px-5 pt-4 pb-2">
-                  <p class="text-[11px] font-semibold text-bark mb-2.5">Up Next</p>
-                  <div class="space-y-2">
-                    <div class="flex items-center gap-3 bg-terra/8 rounded-xl p-2.5 border border-terra/15">
-                      <div class="text-center shrink-0 w-10">
-                        <p class="text-[10px] text-terra font-bold">11:30</p>
-                        <p class="text-[8px] text-terra-light">AM</p>
-                      </div>
-                      <div class="min-w-0">
-                        <p class="text-[11px] font-semibold text-bark truncate">Pizza — Food Break</p>
-                        <p class="text-[9px] text-bark-lighter">South Lawn</p>
-                      </div>
-                      <div class="ml-auto shrink-0">
-                        <span class="text-[8px] bg-terra/15 text-terra-dark px-2 py-0.5 rounded-full font-medium">Food</span>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-3 bg-gold/8 rounded-xl p-2.5 border border-gold/15">
-                      <div class="text-center shrink-0 w-10">
-                        <p class="text-[10px] text-gold-dark font-bold">2:00</p>
-                        <p class="text-[8px] text-gold">PM</p>
-                      </div>
-                      <div class="min-w-0">
-                        <p class="text-[11px] font-semibold text-bark truncate">Guest Keynote</p>
-                        <p class="text-[9px] text-bark-lighter">Main Stage</p>
-                      </div>
-                      <div class="ml-auto shrink-0">
-                        <span class="text-[8px] bg-gold/15 text-gold-dark px-2 py-0.5 rounded-full font-medium">Special</span>
-                      </div>
-                    </div>
-                    <div class="flex items-center gap-3 bg-tea/8 rounded-xl p-2.5 border border-tea/15">
-                      <div class="text-center shrink-0 w-10">
-                        <p class="text-[10px] text-tea-dark font-bold">3:30</p>
-                        <p class="text-[8px] text-tea">PM</p>
-                      </div>
-                      <div class="min-w-0">
-                        <p class="text-[11px] font-semibold text-bark truncate">Panel Discussion</p>
-                        <p class="text-[9px] text-bark-lighter">Hall A</p>
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-              <div class="absolute bottom-2 left-1/2 -translate-x-1/2 w-28 h-1 bg-bark/20 rounded-full"></div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="land-row" aria-label="Three example event apps, each in a different theme">
 
-  <div class="gold-divider max-w-4xl mx-auto"></div>
+<div class="land-dev"><div class="land-shell"><div class="land-screen">
+<div class="land-pop" aria-hidden="true"><i style="background: #2447d6">D</i><strong>Opening keynote in 10 min</strong><small>Main Hall · Design Forum</small></div>
+<div class="tp tp-summit" aria-hidden="true">
+<header class="bar"><b>Design Forum</b><a>Sign in</a></header>
+<main class="tp-scroll">
+<section class="hero">
+<p class="eyebrow">05–06 Dec 2026 · Bengaluru</p>
+<h1>Design Forum</h1>
+<dl class="facts"><div><dt>Days</dt><dd>2</dd></div><div><dt>Tracks</dt><dd>3</dd></div><div><dt>Venue</dt><dd>BIC</dd></div></dl>
+<div class="cta"><a class="btn">My pass<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a class="btn line">Agenda<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a></div>
+</section>
+<section class="sec">
+<h2><span>Sat 05 Dec</span><span>IST</span></h2>
+<div class="agenda">
+<div class="slot"><time>09:00</time><i></i><div><strong>Opening keynote</strong><small>Main Hall · Talks</small></div></div>
+<div class="slot"><time>10:30</time><i class="b"></i><div><strong>Designing for the unexpected</strong><small>Workshop Studio · Workshops</small></div></div>
+<div class="slot"><time>14:00</time><i></i><div><strong>The future of public spaces</strong><small>Main Hall · Panels</small></div></div>
+</div>
+</section>
+</main>
+<nav class="dock">
+<a aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 10l8-6 8 6v10H4z"></path></svg>Home</a>
+<a><svg viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h10"></path></svg>Agenda</a>
+<a><svg viewBox="0 0 24 24"><path d="M4 4h6v6H4zM14 4h6v6h-6zM4 14h6v6H4zM14 14h6v6h-6z"></path></svg>Pass</a>
+<a><svg viewBox="0 0 24 24"><path d="M12 21s-6-6.500-6-11a6 6 0 0 1 12 0c0 4.500-6 11-6 11zM12 8v4"></path></svg>Venue</a>
+</nav>
+</div>
+</div></div><span>Conference</span></div>
 
-  <!-- HOW IT WORKS -->
-  <section id="how-it-works" class="py-24 lg:py-32">
-    <div class="max-w-6xl mx-auto px-6">
-      <div class="text-center mb-16 reveal">
-        <span class="text-xs font-medium tracking-widest uppercase text-gold-dark">How It Works</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Live in <span class="font-semibold">Three Steps</span></h2>
-        <p class="text-bark-lighter mt-4 max-w-xl mx-auto font-light">From sign-up to a fully branded event page your attendees can open on any phone.</p>
-      </div>
-      <div class="relative grid md:grid-cols-3 gap-6 lg:gap-8">
-        <div class="hidden md:block absolute top-12 left-[16%] right-[16%] h-px bg-gradient-to-r from-terra/30 via-gold/40 to-tea/30"></div>
-        <div class="reveal spotlight relative bg-ivory rounded-3xl p-8 border border-bark/5 shadow-lg shadow-bark/5 hover:shadow-xl hover:shadow-terra/10 hover:-translate-y-1 transition-all duration-500">
-          <div class="relative w-12 h-12 rounded-2xl bg-terra/12 border border-terra/20 flex items-center justify-center mb-6">
-            <i data-lucide="settings-2" class="w-5 h-5 text-terra-dark"></i>
-            <span class="step-badge absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-terra text-ivory text-[11px] font-semibold flex items-center justify-center">1</span>
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-bark">Set It Up</h3>
-          <p class="text-sm text-bark-lighter mt-3 leading-relaxed font-light">Add your schedule, venue map, and branding in minutes. No code, no design skills — our dashboard handles it all.</p>
-          <p class="text-xs text-terra-dark font-medium mt-4 flex items-center gap-1.5"><i data-lucide="clock" class="w-3.5 h-3.5"></i> ~5 minutes</p>
-        </div>
-        <div class="reveal reveal-delay-1 spotlight relative bg-ivory rounded-3xl p-8 border border-bark/5 shadow-lg shadow-bark/5 hover:shadow-xl hover:shadow-gold/10 hover:-translate-y-1 transition-all duration-500">
-          <div class="relative w-12 h-12 rounded-2xl bg-gold/12 border border-gold/25 flex items-center justify-center mb-6">
-            <i data-lucide="qr-code" class="w-5 h-5 text-gold-dark"></i>
-            <span class="step-badge absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-gold text-bark text-[11px] font-semibold flex items-center justify-center">2</span>
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-bark">Share One Link</h3>
-          <p class="text-sm text-bark-lighter mt-3 leading-relaxed font-light">Put a QR code on posters, badges, or screens. Your event page opens instantly in any browser — no app store, no sign-up.</p>
-          <p class="text-xs text-gold-dark font-medium mt-4 flex items-center gap-1.5"><i data-lucide="smartphone" class="w-3.5 h-3.5"></i> Works on any device</p>
-        </div>
-        <div class="reveal reveal-delay-2 spotlight relative bg-ivory rounded-3xl p-8 border border-bark/5 shadow-lg shadow-bark/5 hover:shadow-xl hover:shadow-tea/10 hover:-translate-y-1 transition-all duration-500">
-          <div class="relative w-12 h-12 rounded-2xl bg-tea/15 border border-tea/25 flex items-center justify-center mb-6">
-            <i data-lucide="radio" class="w-5 h-5 text-tea-dark"></i>
-            <span class="step-badge absolute -top-2.5 -right-2.5 w-6 h-6 rounded-full bg-tea-dark text-ivory text-[11px] font-semibold flex items-center justify-center">3</span>
-          </div>
-          <h3 class="font-serif text-2xl font-semibold text-bark">Run It Live</h3>
-          <p class="text-sm text-bark-lighter mt-3 leading-relaxed font-light">Push announcements, update the schedule on the fly, and watch check-ins roll in — every attendee sees changes in real time.</p>
-          <p class="text-xs text-tea-dark font-medium mt-4 flex items-center gap-1.5"><i data-lucide="activity" class="w-3.5 h-3.5"></i> Real-time updates</p>
-        </div>
-      </div>
-    </div>
-  </section>
+<div class="land-dev"><div class="land-shell"><div class="land-screen">
+<div class="land-pop" aria-hidden="true"><i style="background: #b4472f">S</i><strong>You're checked in</strong><small>Welcome to Sunday Run Club</small></div>
+<div class="tp tp-gather" aria-hidden="true">
+<main class="tp-scroll">
+<div class="hello">Hey there<span>DA</span></div>
+<div class="photo"><img src="assets/event-stage.jpg" alt=""></div>
+<h1>Sunday <em>Run Club</em></h1>
+<p class="when">Sun 6 December · Cubbon Park, Bengaluru</p>
+<div class="going"><span class="faces"><i>AK</i><i>RS</i><i>MJ</i></span>See who's coming</div>
+<a class="rsvp">I'm in, get my pass</a>
+<h2>Around the event</h2>
+<div class="cards">
+<a class="card"><span class="ico"><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"></rect><path d="M4 10h16M9 3v4M15 3v4"></path></svg></span><span>What's on<small>3 runs</small></span></a>
+<a class="card"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg></span><span>Find your way<small>Route map</small></span></a>
+</div>
+</main>
+<nav class="dock">
+<a aria-current="page"><svg viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v8a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1z"></path></svg></a>
+<a><svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="15" rx="4"></rect><path d="M4 10h16"></path></svg></a>
+<a><svg viewBox="0 0 24 24"><path d="M4 8h16v3a2 2 0 0 0 0 4v3H4v-3a2 2 0 0 0 0-4z"></path></svg></a>
+<a><svg viewBox="0 0 24 24"><path d="M12 21s-6-6-6-11a6 6 0 0 1 12 0c0 5-6 11-6 11z"></path><circle cx="12" cy="10" r="2"></circle></svg></a>
+</nav>
+</div>
+</div></div><span>Community</span></div>
 
-  <div class="gold-divider max-w-4xl mx-auto"></div>
+<div class="land-dev"><div class="land-shell"><div class="land-screen">
+<div class="land-pop" aria-hidden="true"><i style="background: #ff3d9a">N</i><strong>Doors open in 10 minutes</strong><small>Have your pass ready · Neon Nights</small></div>
+<div class="tp tp-glow" aria-hidden="true">
+<span class="star"></span>
+<main class="tp-scroll">
+<div class="top">Neon<span>This weekend</span></div>
+<h1>Neon <em>Nights</em></h1>
+<p class="when">Sat 5 Dec · doors 9 pm · Bengaluru</p>
+<div class="tape"><div><span>Doors open 9 pm</span><span>★</span><span>Bring your pass</span><span>★</span><span>Main stage</span><span>★</span><span>Doors open 9 pm</span><span>★</span><span>Bring your pass</span><span>★</span><span>Main stage</span><span>★</span></div></div>
+<a class="go">Get my pass<i><svg viewBox="0 0 24 24"><path d="M4 10h10V5l7 7-7 7v-5H4z"></path></svg></i></a>
+<div class="blobs">
+<a class="blob"><svg viewBox="0 0 24 24"><path d="M5 3h14a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2zm2 5v2h10V8zm0 5v2h6v-2z"></path></svg>Line-up</a>
+<a class="blob"><svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 1 8 8c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 8-8zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg>Map</a>
+<a class="blob"><svg viewBox="0 0 24 24"><path d="M3 11h18a9 8 0 0 1-18 0zm5 10h8v2H8zM9 2h2v6H9zm4 0h2v6h-2z"></path></svg>Food</a>
+<a class="blob"><svg viewBox="0 0 24 24"><path d="M12 2l2.900 6.300 6.900.800-5.100 4.700 1.400 6.800L12 17.200 5.900 20.600l1.400-6.800L2.200 9.100l6.900-.8z"></path></svg>Vote</a>
+</div>
+</main>
+<nav class="dock">
+<a aria-current="page"><svg viewBox="0 0 24 24"><path d="M12 3l9 8h-3v9h-4v-6h-4v6H6v-9H3z"></path></svg></a>
+<a><svg viewBox="0 0 24 24"><path d="M4 5h16v3H4zm0 5.500h16v3H4zM4 16h10v3H4z"></path></svg></a>
+<a><svg viewBox="0 0 24 24"><path d="M3 7h18v3.500a1.500 1.500 0 0 0 0 3V17H3v-3.500a1.500 1.500 0 0 0 0-3z"></path></svg></a>
+<a><svg viewBox="0 0 24 24"><path d="M12 2a8 8 0 0 1 8 8c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 8-8zm0 5a3 3 0 1 0 0 6 3 3 0 0 0 0-6z"></path></svg></a>
+</nav>
+</div>
+</div></div><span>Party</span></div>
 
-  <!-- VIEW TOGGLE -->
-  <section id="features" class="py-24 lg:py-32 relative">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16 reveal">
-        <span class="text-xs font-medium tracking-widest uppercase text-gold-dark">Two Perspectives</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">One <span class="shimmer-text font-semibold">Powerful</span> Platform</h2>
-        <p class="text-bark-lighter mt-4 max-w-xl mx-auto font-light">A command center for organizers. A pocket guide for attendees. Toggle below to see both sides.</p>
-      </div>
-      <div class="reveal flex justify-center mb-12">
-        <div class="inline-flex bg-ivory-dark rounded-full p-1.5 border border-bark/8">
-          <button id="toggle-attendee" onclick="switchView('attendee')" class="view-toggle-btn active text-sm font-medium px-6 py-2.5 rounded-full transition-all duration-300 bg-bark text-ivory flex items-center gap-2">
-            <i data-lucide="smartphone" class="w-4 h-4"></i> Attendee View
-          </button>
-          <button id="toggle-organizer" onclick="switchView('organizer')" class="view-toggle-btn inactive text-sm font-medium px-6 py-2.5 rounded-full transition-all duration-300 text-bark-lighter hover:text-bark flex items-center gap-2">
-            <i data-lucide="layout-dashboard" class="w-4 h-4"></i> Organizer View
-          </button>
-        </div>
-      </div>
-      <div id="view-organizer" class="hidden reveal transition-all duration-500">
-        <div class="bg-ivory-dark rounded-3xl border border-bark/8 p-6 md:p-8 shadow-lg shadow-bark/5">
-          <div class="flex items-center justify-between mb-6 gap-4">
-            <div class="flex items-center gap-3 flex-1">
-              <div class="w-3 h-3 rounded-full bg-terra/60 shrink-0"></div>
-              <div class="w-3 h-3 rounded-full bg-gold/60 shrink-0"></div>
-              <div class="w-3 h-3 rounded-full bg-tea/60 shrink-0"></div>
-              <span class="ml-3 text-xs text-bark-lighter bg-ivory px-3 py-1 rounded-md border border-bark/5 flex-1">syncqtech.com</span>
-            </div>
-            <div class="flex items-center gap-2">
-              <div class="w-8 h-8 rounded-lg bg-bark/5 flex items-center justify-center"><i data-lucide="bell" class="w-4 h-4 text-bark-lighter"></i></div>
-              <div class="w-8 h-8 rounded-lg bg-terra/15 flex items-center justify-center text-xs font-medium text-terra-dark">PM</div>
-            </div>
-          </div>
-          <div class="grid grid-cols-2 md:grid-cols-4 gap-4 mb-6">
-            <div class="bg-ivory rounded-2xl p-5 border border-bark/5">
-              <p class="text-xs text-bark-lighter font-medium mb-1">Registrations</p>
-              <p class="text-2xl font-semibold text-bark" data-count="3247">0</p>
-              <p class="text-[11px] text-tea-dark font-medium mt-1">+12% today</p>
-            </div>
-            <div class="bg-ivory rounded-2xl p-5 border border-bark/5">
-              <p class="text-xs text-bark-lighter font-medium mb-1">Checked In</p>
-              <p class="text-2xl font-semibold text-bark" data-count="2891">0</p>
-              <p class="text-[11px] text-tea-dark font-medium mt-1">89% rate</p>
-            </div>
-            <div class="bg-ivory rounded-2xl p-5 border border-bark/5">
-              <p class="text-xs text-bark-lighter font-medium mb-1">Active Now</p>
-              <p class="text-2xl font-semibold text-terra flex items-center gap-2"><span data-count="1456">0</span> <span class="w-2 h-2 bg-tea rounded-full animate-pulse"></span></p>
-            </div>
-            <div class="bg-ivory rounded-2xl p-5 border border-bark/5">
-              <p class="text-xs text-bark-lighter font-medium mb-1">Satisfaction</p>
-              <p class="text-2xl font-semibold text-gold-dark" data-count="95" data-suffix="%">0%</p>
-              <p class="text-[11px] text-bark-lighter mt-1">from live polls</p>
-            </div>
-          </div>
-          <div class="grid md:grid-cols-5 gap-4">
-            <div class="md:col-span-3 bg-ivory rounded-2xl p-5 border border-bark/5">
-              <p class="text-xs font-medium text-bark mb-4">Hourly Check-ins</p>
-              <div id="checkin-chart" class="flex items-end gap-2 h-32">
-                <div class="flex-1 bg-tea/20 rounded-t-md" style="height:30%"></div>
-                <div class="flex-1 bg-tea/30 rounded-t-md" style="height:55%"></div>
-                <div class="flex-1 bg-tea/40 rounded-t-md" style="height:80%"></div>
-                <div class="flex-1 bg-tea rounded-t-md" style="height:100%"></div>
-                <div class="flex-1 bg-tea/70 rounded-t-md" style="height:85%"></div>
-                <div class="flex-1 bg-terra/40 rounded-t-md" style="height:60%"></div>
-                <div class="flex-1 bg-terra/30 rounded-t-md" style="height:45%"></div>
-                <div class="flex-1 bg-gold/40 rounded-t-md" style="height:70%"></div>
-                <div class="flex-1 bg-gold/50 rounded-t-md" style="height:90%"></div>
-                <div class="flex-1 bg-gold rounded-t-md" style="height:95%"></div>
-                <div class="flex-1 bg-gold/60 rounded-t-md" style="height:65%"></div>
-                <div class="flex-1 bg-bark/10 rounded-t-md" style="height:25%"></div>
-              </div>
-              <div class="flex justify-between mt-2 text-[9px] text-bark-lighter">
-                <span>8AM</span><span>10AM</span><span>12PM</span><span>2PM</span><span>4PM</span><span>6PM</span>
-              </div>
-            </div>
-            <div class="md:col-span-2 bg-ivory rounded-2xl p-5 border border-bark/5">
-              <p class="text-xs font-medium text-bark mb-3">Recent Activity</p>
-              <div class="space-y-3">
-                <div class="flex items-start gap-2.5">
-                  <div class="w-1.5 h-1.5 bg-tea rounded-full mt-1.5 shrink-0"></div>
-                  <div><p class="text-[11px] text-bark">42 check-ins in last 5 min</p><p class="text-[9px] text-bark-lighter">Main entrance</p></div>
-                </div>
-                <div class="flex items-start gap-2.5">
-                  <div class="w-1.5 h-1.5 bg-terra rounded-full mt-1.5 shrink-0"></div>
-                  <div><p class="text-[11px] text-bark">Food zone at 85% capacity</p><p class="text-[9px] text-bark-lighter">2 min ago</p></div>
-                </div>
-                <div class="flex items-start gap-2.5">
-                  <div class="w-1.5 h-1.5 bg-gold rounded-full mt-1.5 shrink-0"></div>
-                  <div><p class="text-[11px] text-bark">Announcement sent: 2,841 delivered</p><p class="text-[9px] text-bark-lighter">5 min ago</p></div>
-                </div>
-                <div class="flex items-start gap-2.5">
-                  <div class="w-1.5 h-1.5 bg-tea rounded-full mt-1.5 shrink-0"></div>
-                  <div><p class="text-[11px] text-bark">Workshop Hall A — 98% seated</p><p class="text-[9px] text-bark-lighter">8 min ago</p></div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div id="view-attendee" class="transition-all duration-500 flex flex-col items-center">
-        <div class="try-hint inline-flex items-center gap-2 bg-gold/10 border border-gold/25 text-gold-dark text-xs font-semibold tracking-widest uppercase px-4 py-2 rounded-full mb-4">
-          <i data-lucide="mouse-pointer-click" class="w-4 h-4"></i>
-          Try the interface — it's live!
-        </div>
-        <iframe src="attendee-view.html?embed=1" title="Interactive attendee experience demo" loading="lazy" class="w-full max-w-md h-[680px] border-0"></iframe>
-      </div>
-    </div>
-  </section>
+</div>
+</section>
+</div>
 
-  <div class="gold-divider max-w-4xl mx-auto"></div>
-
-  <!-- WHITE-LABEL -->
-  <section id="white-label-section" class="py-24 lg:py-32 bg-ivory-dark/50">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        <div class="reveal">
-          <span class="text-xs font-medium tracking-widest uppercase text-terra">White-Label</span>
-          <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Make it <span class="font-semibold">Yours.</span></h2>
-          <p class="text-bark-lighter mt-5 leading-relaxed font-light">Your logo. Your colors. Your brand identity. Attendees will never know it is powered by SyncQ — unless you want them to. <span class="text-bark font-medium">Don't take our word for it — rebrand the phone on the right, live.</span></p>
-          <ul class="mt-8 space-y-4">
-            <li class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-tea/15 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tea-dark"></i></div><span class="text-sm text-bark-lighter">Custom brand colors and typography</span></li>
-            <li class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-tea/15 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tea-dark"></i></div><span class="text-sm text-bark-lighter">Custom logo and event branding</span></li>
-            <li class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-tea/15 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tea-dark"></i></div><span class="text-sm text-bark-lighter">Custom domain support</span></li>
-            <li class="flex items-start gap-3"><div class="w-6 h-6 rounded-full bg-tea/15 flex items-center justify-center shrink-0 mt-0.5"><i data-lucide="check" class="w-3.5 h-3.5 text-tea-dark"></i></div><span class="text-sm text-bark-lighter">Zero "Powered by" badges</span></li>
-          </ul>
-        </div>
-        <div class="reveal reveal-delay-2 flex flex-col lg:flex-row items-center lg:items-start justify-center gap-8">
-          <div class="w-full max-w-xs bg-ivory rounded-3xl border border-bark/5 shadow-lg shadow-bark/5 p-6 space-y-5">
-            <p class="text-[10px] font-semibold tracking-widest uppercase text-gold-dark flex items-center gap-2"><i data-lucide="wand-2" class="w-3.5 h-3.5"></i> Try it — live preview</p>
-            <div>
-              <label for="wl-name" class="block text-xs font-medium text-bark-lighter mb-2 uppercase tracking-wider">Event name</label>
-              <input id="wl-name" type="text" maxlength="24" value="SyncQ Fest '26" autocomplete="off" class="w-full bg-ivory-dark border border-bark/10 rounded-xl px-4 py-3 text-sm text-bark focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold/50 transition-all">
-            </div>
-            <div>
-              <span class="block text-xs font-medium text-bark-lighter mb-2 uppercase tracking-wider">Brand color</span>
-              <div id="wl-swatches" class="flex items-center gap-2.5">
-                <button type="button" data-brand="#2563EB" aria-label="Blue" class="wl-swatch active w-8 h-8 rounded-full" style="background:#2563EB"></button>
-                <button type="button" data-brand="#C67B5C" aria-label="Terracotta" class="wl-swatch w-8 h-8 rounded-full" style="background:#C67B5C"></button>
-                <button type="button" data-brand="#7C3AED" aria-label="Purple" class="wl-swatch w-8 h-8 rounded-full" style="background:#7C3AED"></button>
-                <button type="button" data-brand="#059669" aria-label="Green" class="wl-swatch w-8 h-8 rounded-full" style="background:#059669"></button>
-                <button type="button" data-brand="#E11D48" aria-label="Crimson" class="wl-swatch w-8 h-8 rounded-full" style="background:#E11D48"></button>
-              </div>
-            </div>
-            <div>
-              <span class="block text-xs font-medium text-bark-lighter mb-2 uppercase tracking-wider">Corner style</span>
-              <div class="inline-flex bg-ivory-dark rounded-full p-1 border border-bark/8">
-                <button type="button" data-radius="1rem" class="wl-radius-btn active text-xs font-medium px-4 py-1.5 rounded-full">Soft</button>
-                <button type="button" data-radius="0.3rem" class="wl-radius-btn text-xs font-medium px-4 py-1.5 rounded-full">Sharp</button>
-              </div>
-            </div>
-            <p class="text-[11px] text-bark-lighter font-light leading-relaxed">Every change you make here happens instantly on real event pages too.</p>
-          </div>
-          <div id="wl-phone" class="wl-phone relative w-[240px] h-[480px] rounded-[2.6rem] p-2.5 shadow-xl transition-colors duration-500 shrink-0" style="background:var(--wl)">
-            <div class="w-full h-full bg-white rounded-[2.1rem] overflow-hidden relative flex flex-col">
-              <div class="absolute top-0 left-1/2 -translate-x-1/2 w-24 h-6 rounded-b-2xl z-10 transition-colors duration-500" style="background:var(--wl)"></div>
-              <div class="pt-9 px-4 pb-3 flex items-center gap-2.5">
-                <div id="wl-logo" class="wl-radius-el w-9 h-9 flex items-center justify-center text-white text-sm font-bold transition-all duration-500 shrink-0" style="background:var(--wl)">S</div>
-                <div class="min-w-0">
-                  <p id="wl-phone-name" class="font-serif text-base font-semibold text-bark truncate">SyncQ Fest '26</p>
-                  <p class="text-[9px] font-medium transition-colors duration-500" style="color:var(--wl)">Your brand, not ours</p>
-                </div>
-              </div>
-              <div class="mx-4 h-28 wl-radius-el flex items-center justify-center transition-all duration-500" style="background:color-mix(in srgb, var(--wl) 10%, white); border:1px solid color-mix(in srgb, var(--wl) 25%, white)">
-                <i data-lucide="map-pin" class="w-7 h-7 transition-colors duration-500" style="color:var(--wl)"></i>
-              </div>
-              <div class="px-4 pt-3 space-y-2">
-                <div class="wl-radius-el h-11 flex items-center px-3 gap-2 transition-all duration-500" style="background:color-mix(in srgb, var(--wl) 7%, white); border:1px solid color-mix(in srgb, var(--wl) 20%, white)">
-                  <span class="w-2 h-2 rounded-full transition-colors duration-500" style="background:var(--wl)"></span>
-                  <span class="text-[10px] text-bark font-medium">Live Schedule</span>
-                </div>
-                <div class="wl-radius-el h-11 flex items-center px-3 gap-2 transition-all duration-500" style="background:color-mix(in srgb, var(--wl) 7%, white); border:1px solid color-mix(in srgb, var(--wl) 20%, white)">
-                  <span class="w-2 h-2 rounded-full transition-colors duration-500" style="background:var(--wl)"></span>
-                  <span class="text-[10px] text-bark font-medium">Announcements</span>
-                </div>
-                <div class="wl-radius-el h-11 flex items-center px-3 gap-2 transition-all duration-500" style="background:color-mix(in srgb, var(--wl) 7%, white); border:1px solid color-mix(in srgb, var(--wl) 20%, white)">
-                  <span class="w-2 h-2 rounded-full transition-colors duration-500" style="background:var(--wl)"></span>
-                  <span class="text-[10px] text-bark font-medium">Venue Map</span>
-                </div>
-              </div>
-              <div class="mt-auto grid grid-cols-4 px-3 py-2.5 border-t" style="border-color:color-mix(in srgb, var(--wl) 15%, white)">
-                <div class="flex flex-col items-center gap-0.5"><i data-lucide="map" class="w-4 h-4 transition-colors duration-500" style="color:var(--wl)"></i><span class="text-[7px] font-medium transition-colors duration-500" style="color:var(--wl)">Map</span></div>
-                <div class="flex flex-col items-center gap-0.5"><i data-lucide="clock" class="w-4 h-4 text-bark-lighter"></i><span class="text-[7px] text-bark-lighter">Schedule</span></div>
-                <div class="flex flex-col items-center gap-0.5"><i data-lucide="bell" class="w-4 h-4 text-bark-lighter"></i><span class="text-[7px] text-bark-lighter">Alerts</span></div>
-                <div class="flex flex-col items-center gap-0.5"><i data-lucide="bot" class="w-4 h-4 text-bark-lighter"></i><span class="text-[7px] text-bark-lighter">AI</span></div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="gold-divider max-w-4xl mx-auto"></div>
-
-  <!-- INTERACTIVE MAPS -->
-  <section id="maps" class="py-24 lg:py-32">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16 reveal">
-        <span class="text-xs font-medium tracking-widest uppercase text-gold-dark">Interactive Maps</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Never Get <span class="font-semibold">Lost Again</span></h2>
-        <p class="text-bark-lighter mt-4 max-w-xl mx-auto font-light">Tap any zone on the venue map. Get directions, capacity info, and live updates.</p>
-      </div>
-      <div class="reveal max-w-6xl mx-auto">
-        <div class="bg-[#0B1120] rounded-3xl p-6 md:p-8 border border-white/5 shadow-2xl">
-          <div class="flex flex-wrap items-center justify-between mb-5 gap-3">
-            <div class="flex items-center gap-3">
-              <div class="w-2 h-2 bg-tea rounded-full animate-pulse"></div>
-              <span class="text-sm text-white/70 font-medium">Live Venue Map</span>
-            </div>
-            <div class="flex items-center gap-4 text-[11px] text-white/55">
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-gold"></span>Main Stage</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-terra"></span>Food Zone</span>
-              <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-tea"></span>Restrooms</span>
-            </div>
-          </div>
-          <div class="relative overflow-hidden rounded-2xl border border-white/8 bg-[#0b1121]">
-            <iframe
-              src="map.html"
-              title="Interactive Venue Map"
-              class="block w-full min-h-[480px] h-[60vh] max-h-[680px] border-0"
-              loading="lazy"
-            ></iframe>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="gold-divider max-w-4xl mx-auto"></div>
-
-  <!-- DYNAMIC ITINERARY -->
-  <section id="schedule" class="py-24 lg:py-32 bg-ivory-dark/50">
-    <div class="max-w-3xl mx-auto px-6">
-      <div class="text-center mb-16 reveal">
-        <span class="text-xs font-medium tracking-widest uppercase text-terra">Dynamic Itinerary</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Every Moment, <span class="font-semibold">Planned</span></h2>
-        <p class="text-bark-lighter mt-4 font-light">Hover over any session to see location and details. Special events are highlighted.</p>
-      </div>
-      <div class="reveal relative">
-        <div class="absolute left-[72px] top-0 bottom-0 w-px bg-gradient-to-b from-terra/30 via-gold/30 to-tea/30"></div>
-        <div class="space-y-6">
-          <div class="schedule-item group flex gap-5 p-4 rounded-2xl bg-white/60 border border-bark/5 hover:bg-ivory hover:shadow-lg hover:shadow-bark/5 transition-all duration-300 cursor-pointer">
-            <div class="shrink-0 w-14 text-left"><p class="text-sm font-semibold text-bark">9:00</p><p class="text-[10px] text-bark-lighter">AM</p></div>
-            <div class="shrink-0 mt-1.5 w-3 h-3 rounded-full bg-bark-lighter border-2 border-ivory-dark z-10 relative"></div>
-            <div class="flex-1 min-w-0 pt-0.5"><p class="text-sm font-medium text-bark">Registration and Check-in</p><div class="schedule-details"><p class="text-xs text-bark-lighter flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3 h-3"></i>Main Entrance Gate</p><p class="text-xs text-bark-lighter mt-1">Collect your event kit and badge. QR-based instant check-in.</p></div></div>
-          </div>
-          <div class="schedule-item group flex gap-5 p-4 rounded-2xl bg-terra/8 border border-terra/15 hover:bg-terra/12 hover:shadow-lg hover:shadow-terra/10 transition-all duration-300 cursor-pointer">
-            <div class="shrink-0 w-14 text-left"><p class="text-sm font-semibold text-terra">11:30</p><p class="text-[10px] text-terra-light">AM</p></div>
-            <div class="shrink-0 mt-1.5 w-3 h-3 rounded-full bg-terra border-2 border-ivory-dark z-10 relative"></div>
-            <div class="flex-1 min-w-0 pt-0.5">
-              <div class="flex items-center gap-2"><p class="text-sm font-medium text-bark">Food Break</p><span class="text-[10px] bg-terra/15 text-terra-dark px-2 py-0.5 rounded-full font-medium">Food Timing</span></div>
-              <div class="schedule-details"><p class="text-xs text-bark-lighter flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3 h-3"></i>South Lawn - Food Zone</p><p class="text-xs text-bark-lighter mt-1">North Indian, South Indian, Chinese, and dessert stalls available.</p></div>
-            </div>
-          </div>
-          <div class="schedule-item group flex gap-5 p-4 rounded-2xl bg-gold/8 border border-gold/15 hover:bg-gold/12 hover:shadow-lg hover:shadow-gold/10 transition-all duration-300 cursor-pointer">
-            <div class="shrink-0 w-14 text-left"><p class="text-sm font-semibold text-gold-dark">2:00</p><p class="text-[10px] text-gold">PM</p></div>
-            <div class="shrink-0 mt-1.5 w-3 h-3 rounded-full bg-gold border-2 border-ivory-dark z-10 relative"><div class="absolute inset-0 rounded-full bg-gold animate-ping opacity-30"></div></div>
-            <div class="flex-1 min-w-0 pt-0.5">
-              <div class="flex items-center gap-2"><p class="text-sm font-medium text-bark">Special Guest Keynote</p><span class="text-[10px] bg-gold/15 text-gold-dark px-2 py-0.5 rounded-full font-medium">Special Event</span></div>
-              <div class="schedule-details"><p class="text-xs text-bark-lighter flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3 h-3"></i>Main Stage</p><p class="text-xs text-bark-lighter mt-1">Keynote by a leading tech visionary. Seating starts 15 min early.</p></div>
-            </div>
-          </div>
-          <div class="schedule-item group flex gap-5 p-4 rounded-2xl bg-tea/8 border border-tea/15 hover:bg-tea/12 hover:shadow-lg hover:shadow-tea/10 transition-all duration-300 cursor-pointer">
-            <div class="shrink-0 w-14 text-left"><p class="text-sm font-semibold text-bark">3:30</p><p class="text-[10px] text-bark-lighter">PM</p></div>
-            <div class="shrink-0 mt-1.5 w-3 h-3 rounded-full bg-tea border-2 border-ivory-dark z-10 relative"></div>
-            <div class="flex-1 min-w-0 pt-0.5"><p class="text-sm font-medium text-bark">Panel Discussion: Future of College Fests</p><div class="schedule-details"><p class="text-xs text-bark-lighter flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3 h-3"></i>Main Stage</p><p class="text-xs text-bark-lighter mt-1">Panelists from 5 top institutions. Audience Q&A included.</p></div></div>
-          </div>
-          <div class="schedule-item group flex gap-5 p-4 rounded-2xl bg-white/70 border border-bark/5 hover:bg-ivory hover:shadow-lg hover:shadow-bark/5 transition-all duration-300 cursor-pointer">
-            <div class="shrink-0 w-14 text-left"><p class="text-sm font-semibold text-bark">6:00</p><p class="text-[10px] text-bark-lighter">PM</p></div>
-            <div class="shrink-0 mt-1.5 w-3 h-3 rounded-full bg-tea border-2 border-ivory-dark z-10 relative"></div>
-            <div class="flex-1 min-w-0 pt-0.5"><p class="text-sm font-medium text-bark">Closing Ceremony and Prize Distribution</p><div class="schedule-details"><p class="text-xs text-bark-lighter flex items-center gap-1.5"><i data-lucide="map-pin" class="w-3 h-3"></i>Main Stage</p><p class="text-xs text-bark-lighter mt-1">Awards for best performances, workshops, and overall champion college.</p></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- AI EVENT ASSISTANT -->
-  <section id="ai-assistant" class="py-16 sm:py-20 lg:py-32 bg-ivory">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-10 sm:mb-16 reveal">
-        <span class="text-xs font-medium tracking-widest uppercase text-terra-dark">AI Event Assistant</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Your 24/7 Event <span class="font-semibold">Assistant</span></h2>
-        <p class="text-bark-lighter mt-4 max-w-2xl mx-auto font-light leading-relaxed text-sm sm:text-base">Stop answering the same attendee questions hundreds of times. SyncQ's AI Event Assistant instantly answers questions using your event schedules, maps, FAQs, announcements, and policies.</p>
-        <div class="mt-5 grid grid-cols-2 gap-2 sm:hidden">
-          <div class="rounded-2xl border border-terra/15 bg-white/70 px-3 py-3">
-            <p class="text-lg font-semibold text-bark">24/7</p>
-            <p class="text-[10px] font-medium uppercase tracking-wider text-bark-lighter">Attendee help</p>
-          </div>
-          <div class="rounded-2xl border border-gold/20 bg-white/70 px-3 py-3">
-            <p class="text-lg font-semibold text-bark">Verified</p>
-            <p class="text-[10px] font-medium uppercase tracking-wider text-bark-lighter">Event context</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-        <div class="reveal">
-          <div class="relative">
-            <div class="absolute inset-0 bg-terra/10 rounded-3xl blur-[70px]"></div>
-            <div class="relative bg-ivory rounded-[1.75rem] sm:rounded-3xl border border-bark/5 shadow-2xl shadow-bark/10 p-4 sm:p-6 md:p-8 overflow-hidden">
-              <div class="absolute top-0 right-0 w-40 h-40 bg-gold/10 rounded-full blur-[70px]"></div>
-              <div class="relative space-y-3.5 sm:space-y-5">
-                <div class="rounded-2xl border border-terra/15 bg-terra/8 p-4 sm:p-5">
-                  <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-terra/15 flex items-center justify-center"><i data-lucide="message-circle-question" class="w-5 h-5 text-terra-dark"></i></div>
-                    <div>
-                      <p class="text-xs font-medium text-terra-dark tracking-wider uppercase">Attendee Question</p>
-                      <p class="text-sm text-bark mt-1">"Where is Workshop Hall A?"</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex justify-center"><i data-lucide="arrow-down" class="w-5 h-5 text-gold"></i></div>
-                <div class="rounded-2xl border border-bark/10 bg-bark p-4 sm:p-5 text-ivory shadow-lg shadow-bark/15">
-                  <div class="flex items-center gap-3">
-                    <div class="w-11 h-11 rounded-xl bg-gold/15 flex items-center justify-center"><i data-lucide="bot" class="w-5 h-5 text-gold"></i></div>
-                    <div>
-                      <p class="text-sm sm:text-xs font-semibold text-gold tracking-wider uppercase">AI Event Assistant</p>
-                      <p class="text-sm text-ivory/80 mt-1">Answers from verified event context.</p>
-                    </div>
-                  </div>
-                </div>
-                <div class="flex justify-center"><i data-lucide="arrow-down" class="w-5 h-5 text-gold"></i></div>
-                <div class="rounded-2xl border border-tea/20 bg-tea/8 p-4 sm:p-5">
-                  <div class="flex items-center gap-3 mb-4">
-                    <div class="w-11 h-11 rounded-xl bg-tea/15 flex items-center justify-center"><i data-lucide="database" class="w-5 h-5 text-tea-dark"></i></div>
-                    <div>
-                      <p class="text-xs font-medium text-tea-dark tracking-wider uppercase">Event Knowledge Base</p>
-                      <p class="text-sm text-bark-lighter mt-1">The source of every answer.</p>
-                    </div>
-                  </div>
-                  <div class="flex flex-wrap gap-2">
-                    <span class="text-[10px] font-medium text-bark bg-white border border-bark/5 rounded-full px-3 py-1">Schedules</span>
-                    <span class="text-[10px] font-medium text-bark bg-white border border-bark/5 rounded-full px-3 py-1">Maps</span>
-                    <span class="text-[10px] font-medium text-bark bg-white border border-bark/5 rounded-full px-3 py-1">FAQs</span>
-                    <span class="text-[10px] font-medium text-bark bg-white border border-bark/5 rounded-full px-3 py-1">Announcements</span>
-                    <span class="text-[10px] font-medium text-bark bg-white border border-bark/5 rounded-full px-3 py-1">Rules</span>
-                  </div>
-                </div>
-                <div class="rounded-2xl border border-gold/15 bg-gold/8 p-4">
-                  <p class="text-[10px] font-medium tracking-widest uppercase text-gold-dark mb-3">If AI cannot answer</p>
-                  <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center">
-                    <div class="rounded-xl bg-white border border-bark/5 p-3"><i data-lucide="circle-help" class="w-4 h-4 text-bark-lighter mx-auto mb-1"></i><p class="text-[9px] text-bark">Question</p></div>
-                    <div class="rounded-xl bg-white border border-bark/5 p-3"><i data-lucide="layout-dashboard" class="w-4 h-4 text-terra mx-auto mb-1"></i><p class="text-[9px] text-bark">Organizer Dashboard</p></div>
-                    <div class="rounded-xl bg-white border border-bark/5 p-3"><i data-lucide="badge-check" class="w-4 h-4 text-tea-dark mx-auto mb-1"></i><p class="text-[9px] text-bark">Verified Answer</p></div>
-                    <div class="rounded-xl bg-white border border-bark/5 p-3"><i data-lucide="refresh-cw" class="w-4 h-4 text-gold-dark mx-auto mb-1"></i><p class="text-[9px] text-bark">Knowledge Base Updated</p></div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3 sm:gap-4">
-          <div class="reveal reveal-delay-1 bg-terra/8 rounded-2xl p-4 sm:p-6 border border-terra/15 hover:shadow-lg hover:shadow-terra/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-terra/15 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="zap" class="w-5 h-5 text-terra-dark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">Instant Answers</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Answer common attendee questions automatically.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-2 bg-gold/8 rounded-2xl p-4 sm:p-6 border border-gold/15 hover:shadow-lg hover:shadow-gold/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="network" class="w-5 h-5 text-gold-dark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">RAG Powered</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Uses event-specific knowledge instead of generic AI responses.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-3 bg-tea/8 rounded-2xl p-4 sm:p-6 border border-tea/15 hover:shadow-lg hover:shadow-tea/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-tea/15 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="route" class="w-5 h-5 text-tea-dark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">Human Escalation</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Unknown questions are routed directly to organizers.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-4 bg-bark/5 rounded-2xl p-4 sm:p-6 border border-bark/10 hover:shadow-lg hover:shadow-bark/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-bark/8 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="sparkles" class="w-5 h-5 text-bark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">Self-Improving</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Every organizer response improves future answers.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="gold-divider max-w-4xl mx-auto"></div>
-
-  <!-- COMMUNITY PHOTO HUB -->
-  <section id="photo-hub" class="py-16 sm:py-20 lg:py-32 bg-ivory-dark/50">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6">
-      <div class="text-center mb-10 sm:mb-16 reveal">
-        <span class="text-xs font-medium tracking-widest uppercase text-tea-dark">Shared Memories</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Every Event Photo. <span class="font-semibold">One Place.</span></h2>
-        <p class="text-bark-lighter mt-4 max-w-2xl mx-auto font-light leading-relaxed text-sm sm:text-base">Attendees can upload, share, and download event photos directly from SyncQ. Organizers automatically collect community-generated content without chasing people over WhatsApp or Drive links.</p>
-        <div class="mt-5 grid grid-cols-2 gap-2 sm:hidden">
-          <div class="rounded-2xl border border-tea/20 bg-white/70 px-3 py-3">
-            <p class="text-lg font-semibold text-bark">One Hub</p>
-            <p class="text-[10px] font-medium uppercase tracking-wider text-bark-lighter">All event photos</p>
-          </div>
-          <div class="rounded-2xl border border-gold/20 bg-white/70 px-3 py-3">
-            <p class="text-lg font-semibold text-bark">Easy Share</p>
-            <p class="text-[10px] font-medium uppercase tracking-wider text-bark-lighter">Attendee uploads</p>
-          </div>
-        </div>
-      </div>
-
-      <div class="grid lg:grid-cols-2 gap-8 sm:gap-12 lg:gap-16 items-center">
-        <div class="reveal flex justify-center">
-          <div class="relative w-full max-w-xl">
-            <div class="absolute inset-0 bg-tea/12 rounded-3xl blur-[70px]"></div>
-            <div class="relative bg-ivory rounded-[1.75rem] sm:rounded-3xl border border-bark/5 shadow-2xl shadow-bark/10 p-4 sm:p-5 md:p-7">
-              <div class="grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-center gap-3 mb-5 sm:mb-6">
-                <div class="text-center col-span-2 sm:col-span-1 sm:order-none">
-                  <p class="font-serif text-xl font-semibold text-bark">Event Gallery</p>
-                  <p class="text-[10px] text-bark-lighter">Community Powered</p>
-                </div>
-                <button class="bg-bark text-ivory text-xs font-medium px-4 py-2.5 rounded-full btn-pop flex items-center justify-center gap-2"><i data-lucide="upload" class="w-3.5 h-3.5"></i> Upload</button>
-                <button class="bg-ivory-dark text-bark text-xs font-medium px-4 py-2.5 rounded-full btn-pop border border-bark/10 flex items-center justify-center gap-2"><i data-lucide="download" class="w-3.5 h-3.5"></i> Download</button>
-              </div>
-              <div class="grid grid-cols-4 gap-2 sm:gap-3">
-                <div class="col-span-2 row-span-2 h-36 sm:h-44 rounded-2xl bg-gradient-to-br from-terra/25 to-gold/20 border border-bark/5 flex items-center justify-center"><i data-lucide="camera" class="w-8 h-8 text-bark/35"></i></div>
-                <div class="h-16 sm:h-20 rounded-2xl bg-gradient-to-br from-tea/30 to-ivory-dark border border-bark/5 flex items-center justify-center"><i data-lucide="image" class="w-5 h-5 text-tea-dark/70"></i></div>
-                <div class="h-16 sm:h-20 rounded-2xl bg-gradient-to-br from-gold/25 to-ivory-dark border border-bark/5 flex items-center justify-center"><i data-lucide="image" class="w-5 h-5 text-gold-dark/70"></i></div>
-                <div class="h-16 sm:h-20 rounded-2xl bg-gradient-to-br from-bark/10 to-terra/10 border border-bark/5 flex items-center justify-center"><i data-lucide="image" class="w-5 h-5 text-bark/45"></i></div>
-                <div class="h-16 sm:h-20 rounded-2xl bg-gradient-to-br from-terra/20 to-tea/20 border border-bark/5 flex items-center justify-center"><i data-lucide="image" class="w-5 h-5 text-terra-dark/70"></i></div>
-                <div class="col-span-2 h-24 rounded-2xl bg-white border border-bark/5 p-3">
-                  <div class="flex items-center justify-between text-[10px] mb-2"><span class="font-medium text-bark">Uploading attendee set</span><span class="text-tea-dark">78%</span></div>
-                  <div class="h-2 rounded-full bg-ivory-dark overflow-hidden"><div class="h-full w-[78%] rounded-full bg-tea"></div></div>
-                  <p class="text-[10px] text-bark-lighter mt-2">24 photos added to the mixed gallery feed.</p>
-                </div>
-                <div class="h-24 rounded-2xl bg-gradient-to-br from-gold/20 to-bark/10 border border-bark/5 flex items-center justify-center"><i data-lucide="badge-check" class="w-5 h-5 text-gold-dark/70"></i></div>
-                <div class="h-24 rounded-2xl bg-gradient-to-br from-tea/25 to-terra/15 border border-bark/5 flex items-center justify-center"><i data-lucide="users" class="w-5 h-5 text-tea-dark/70"></i></div>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <div class="grid sm:grid-cols-2 gap-3 sm:gap-4">
-          <div class="reveal reveal-delay-1 bg-terra/8 rounded-2xl p-4 sm:p-6 border border-terra/15 hover:shadow-lg hover:shadow-terra/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-terra/15 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="smartphone" class="w-5 h-5 text-terra-dark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">Attendee Uploads</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Attendees contribute photos directly from their phones.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-2 bg-gold/8 rounded-2xl p-4 sm:p-6 border border-gold/15 hover:shadow-lg hover:shadow-gold/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-gold/15 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="library" class="w-5 h-5 text-gold-dark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">Official Media Library</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Organizers upload official event photographs.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-3 bg-tea/8 rounded-2xl p-4 sm:p-6 border border-tea/15 hover:shadow-lg hover:shadow-tea/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-tea/15 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="download-cloud" class="w-5 h-5 text-tea-dark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">Download Anytime</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Attendees can access photos whenever they want.</p>
-            </div>
-          </div>
-          <div class="reveal reveal-delay-4 bg-bark/5 rounded-2xl p-4 sm:p-6 border border-bark/10 hover:shadow-lg hover:shadow-bark/10 transition-all duration-500 flex gap-3 sm:block">
-            <div class="w-10 h-10 rounded-xl bg-bark/8 flex items-center justify-center mb-0 sm:mb-4 shrink-0"><i data-lucide="images" class="w-5 h-5 text-bark"></i></div>
-            <div>
-              <h3 class="font-serif text-xl font-semibold text-bark leading-tight">Community Content Collection</h3>
-              <p class="text-sm text-bark-lighter mt-1.5 sm:mt-2 leading-relaxed font-light">Never lose attendee-generated memories again.</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="gold-divider max-w-4xl mx-auto"></div>
-
-  <!-- LIVE ANNOUNCEMENTS -->
-  <section id="announcements" class="py-24 lg:py-32 bg-[#0B1120] relative overflow-hidden">
-    <div class="absolute top-20 left-20 w-64 h-64 bg-terra/10 rounded-full blur-[100px]"></div>
-    <div class="absolute bottom-20 right-20 w-80 h-80 bg-gold/8 rounded-full blur-[120px]"></div>
-    <div class="max-w-7xl mx-auto px-6 relative">
-      <div class="text-center mb-16 reveal">
-        <span class="inline-flex items-center gap-2 text-xs font-medium tracking-widest uppercase text-gold">Real-Time
-          <span class="inline-flex items-center gap-1.5 bg-terra/20 text-terra-light px-2.5 py-0.5 rounded-full normal-case tracking-normal"><span class="w-1.5 h-1.5 bg-terra rounded-full animate-pulse"></span>Live demo</span>
-        </span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-white mt-4 tracking-tight">Live <span class="shimmer-text font-semibold" style="--shimmer-base:#C9A84C; --shimmer-hi:#FFF3D6;">Announcements</span></h2>
-        <p class="text-white/50 mt-4 max-w-xl mx-auto font-light">Push notifications that reach every attendee instantly. No app, no friction — just a browser tab. Watch below: this feed is running.</p>
-      </div>
-      <div id="announcement-feed" aria-live="off" class="reveal grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        <div class="ann-card glass-card rounded-2xl p-6 hover:-translate-y-1" data-ts-static="2m ago">
-          <div class="flex items-center gap-2 mb-4">
-            <span class="w-2 h-2 bg-terra rounded-full animate-pulse"></span>
-            <span class="text-[10px] text-terra-light font-medium uppercase tracking-wider">Food Update</span>
-            <span class="ml-auto text-[10px] text-white/50 ann-ts">2m ago</span>
-          </div>
-          <p class="text-white/90 text-sm font-medium leading-relaxed">Pizza has arrived at the South Lawn!</p>
-          <p class="text-white/55 text-xs mt-2">Limited to first 300 people. Head over now.</p>
-        </div>
-        <div class="ann-card glass-card rounded-2xl p-6 hover:-translate-y-1" data-ts-static="5m ago">
-          <div class="flex items-center gap-2 mb-4">
-            <span class="w-2 h-2 bg-gold rounded-full animate-pulse"></span>
-            <span class="text-[10px] text-gold-light font-medium uppercase tracking-wider">Schedule Change</span>
-            <span class="ml-auto text-[10px] text-white/50 ann-ts">5m ago</span>
-          </div>
-          <p class="text-white/90 text-sm font-medium leading-relaxed">Guest keynote moved to 2:15 PM</p>
-          <p class="text-white/55 text-xs mt-2">Main Stage. Please update your schedules.</p>
-        </div>
-        <div class="ann-card glass-card rounded-2xl p-6 hover:-translate-y-1" data-ts-static="8m ago">
-          <div class="flex items-center gap-2 mb-4">
-            <span class="w-2 h-2 bg-tea rounded-full animate-pulse"></span>
-            <span class="text-[10px] text-tea-light font-medium uppercase tracking-wider">Venue Info</span>
-            <span class="ml-auto text-[10px] text-white/50 ann-ts">8m ago</span>
-          </div>
-          <p class="text-white/90 text-sm font-medium leading-relaxed">Restrooms near East Wing now open</p>
-          <p class="text-white/55 text-xs mt-2">Additional facilities available near Workshop Zone.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="gold-divider max-w-4xl mx-auto"></div>
-
-  <!-- FRICTIONLESS SHARING -->
-  <section class="py-24 lg:py-32">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid lg:grid-cols-2 gap-16 items-center">
-        <div class="reveal flex justify-center order-2 lg:order-1">
-          <div class="relative">
-            <div class="absolute inset-0 bg-gold/10 rounded-3xl blur-[60px]"></div>
-            <div class="relative bg-white p-8 rounded-3xl shadow-2xl shadow-bark/10 border border-bark/5">
-              <div class="flex items-center gap-3 mb-6">
-                <div class="w-10 h-10 rounded-xl bg-bark flex items-center justify-center"><i data-lucide="qr-code" class="w-5 h-5 text-gold"></i></div>
-                <div><p class="font-serif text-lg font-semibold text-bark">Technolympics '26</p><p class="text-xs text-bark-lighter">Scan to open event page</p></div>
-              </div>
-              <div class="w-56 h-56 mx-auto bg-bark rounded-2xl p-4 flex items-center justify-center">
-                <svg viewBox="0 0 100 100" class="w-full h-full">
-                  <rect x="2" y="2" width="22" height="22" rx="3" fill="none" stroke="#FAF6F0" stroke-width="4"/><rect x="7" y="7" width="12" height="12" rx="1" fill="#FAF6F0"/>
-                  <rect x="76" y="2" width="22" height="22" rx="3" fill="none" stroke="#FAF6F0" stroke-width="4"/><rect x="81" y="7" width="12" height="12" rx="1" fill="#FAF6F0"/>
-                  <rect x="2" y="76" width="22" height="22" rx="3" fill="none" stroke="#FAF6F0" stroke-width="4"/><rect x="7" y="81" width="12" height="12" rx="1" fill="#FAF6F0"/>
-                  <rect x="28" y="4" width="4" height="4" fill="#C9A84C"/><rect x="36" y="4" width="4" height="4" fill="#FAF6F0"/><rect x="44" y="4" width="4" height="4" fill="#FAF6F0"/><rect x="52" y="4" width="4" height="4" fill="#C9A84C"/><rect x="60" y="4" width="4" height="4" fill="#FAF6F0"/><rect x="68" y="4" width="4" height="4" fill="#FAF6F0"/>
-                  <rect x="28" y="12" width="4" height="4" fill="#FAF6F0"/><rect x="36" y="12" width="4" height="4" fill="#C9A84C"/><rect x="44" y="12" width="4" height="4" fill="#FAF6F0"/><rect x="52" y="12" width="4" height="4" fill="#FAF6F0"/><rect x="60" y="12" width="4" height="4" fill="#C9A84C"/>
-                  <rect x="28" y="20" width="4" height="4" fill="#C9A84C"/><rect x="36" y="20" width="4" height="4" fill="#FAF6F0"/><rect x="44" y="20" width="4" height="4" fill="#C9A84C"/><rect x="52" y="20" width="4" height="4" fill="#FAF6F0"/><rect x="60" y="20" width="4" height="4" fill="#FAF6F0"/><rect x="68" y="20" width="4" height="4" fill="#C9A84C"/>
-                  <rect x="4" y="28" width="4" height="4" fill="#FAF6F0"/><rect x="12" y="28" width="4" height="4" fill="#C9A84C"/><rect x="20" y="28" width="4" height="4" fill="#FAF6F0"/><rect x="28" y="28" width="4" height="4" fill="#FAF6F0"/><rect x="44" y="28" width="4" height="4" fill="#C9A84C"/><rect x="52" y="28" width="4" height="4" fill="#FAF6F0"/><rect x="68" y="28" width="4" height="4" fill="#FAF6F0"/><rect x="76" y="28" width="4" height="4" fill="#C9A84C"/><rect x="92" y="28" width="4" height="4" fill="#FAF6F0"/>
-                  <rect x="4" y="36" width="4" height="4" fill="#C9A84C"/><rect x="12" y="36" width="4" height="4" fill="#FAF6F0"/><rect x="20" y="36" width="4" height="4" fill="#FAF6F0"/><rect x="28" y="36" width="4" height="4" fill="#C9A84C"/><rect x="36" y="36" width="4" height="4" fill="#FAF6F0"/><rect x="52" y="36" width="4" height="4" fill="#C9A84C"/><rect x="68" y="36" width="4" height="4" fill="#C9A84C"/><rect x="84" y="36" width="4" height="4" fill="#C9A84C"/>
-                  <rect x="4" y="44" width="4" height="4" fill="#FAF6F0"/><rect x="12" y="44" width="4" height="4" fill="#FAF6F0"/><rect x="20" y="44" width="4" height="4" fill="#C9A84C"/><rect x="28" y="44" width="4" height="4" fill="#FAF6F0"/><rect x="36" y="44" width="4" height="4" fill="#C9A84C"/><rect x="44" y="44" width="4" height="4" fill="#FAF6F0"/><rect x="60" y="44" width="4" height="4" fill="#C9A84C"/><rect x="92" y="44" width="4" height="4" fill="#C9A84C"/>
-                  <rect x="4" y="52" width="4" height="4" fill="#FAF6F0"/><rect x="12" y="52" width="4" height="4" fill="#C9A84C"/><rect x="28" y="52" width="4" height="4" fill="#FAF6F0"/><rect x="36" y="52" width="4" height="4" fill="#FAF6F0"/><rect x="52" y="52" width="4" height="4" fill="#C9A84C"/><rect x="76" y="52" width="4" height="4" fill="#C9A84C"/>
-                  <rect x="4" y="60" width="4" height="4" fill="#C9A84C"/><rect x="12" y="60" width="4" height="4" fill="#FAF6F0"/><rect x="28" y="60" width="4" height="4" fill="#C9A84C"/><rect x="44" y="60" width="4" height="4" fill="#C9A84C"/><rect x="60" y="60" width="4" height="4" fill="#FAF6F0"/><rect x="68" y="60" width="4" height="4" fill="#FAF6F0"/><rect x="84" y="60" width="4" height="4" fill="#C9A84C"/><rect x="92" y="60" width="4" height="4" fill="#FAF6F0"/>
-                  <rect x="28" y="68" width="4" height="4" fill="#FAF6F0"/><rect x="36" y="68" width="4" height="4" fill="#C9A84C"/><rect x="52" y="68" width="4" height="4" fill="#FAF6F0"/><rect x="60" y="68" width="4" height="4" fill="#C9A84C"/><rect x="76" y="68" width="4" height="4" fill="#C9A84C"/>
-                  <rect x="28" y="76" width="4" height="4" fill="#C9A84C"/><rect x="36" y="76" width="4" height="4" fill="#FAF6F0"/><rect x="44" y="76" width="4" height="4" fill="#C9A84C"/><rect x="52" y="76" width="4" height="4" fill="#FAF6F0"/><rect x="60" y="76" width="4" height="4" fill="#FAF6F0"/><rect x="68" y="76" width="4" height="4" fill="#C9A84C"/><rect x="76" y="76" width="4" height="4" fill="#FAF6F0"/><rect x="84" y="76" width="4" height="4" fill="#FAF6F0"/>
-                  <rect x="28" y="84" width="4" height="4" fill="#FAF6F0"/><rect x="36" y="84" width="4" height="4" fill="#FAF6F0"/><rect x="44" y="84" width="4" height="4" fill="#FAF6F0"/><rect x="52" y="84" width="4" height="4" fill="#C9A84C"/><rect x="76" y="84" width="4" height="4" fill="#C9A84C"/><rect x="92" y="84" width="4" height="4" fill="#C9A84C"/>
-                  <rect x="28" y="92" width="4" height="4" fill="#C9A84C"/><rect x="36" y="92" width="4" height="4" fill="#FAF6F0"/><rect x="52" y="92" width="4" height="4" fill="#FAF6F0"/><rect x="60" y="92" width="4" height="4" fill="#C9A84C"/><rect x="68" y="92" width="4" height="4" fill="#FAF6F0"/><rect x="76" y="92" width="4" height="4" fill="#FAF6F0"/><rect x="84" y="92" width="4" height="4" fill="#C9A84C"/>
-                </svg>
-              </div>
-              <p class="text-center text-[10px] text-bark-lighter mt-4">syncq.events/tf25</p>
-            </div>
-          </div>
-        </div>
-        <div class="reveal order-1 lg:order-2 text-center">
-          <span class="text-xs font-medium tracking-widest uppercase text-tea-dark">Frictionless Sharing</span>
-          <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">One Scan. <span class="font-semibold">They're In.</span></h2>
-          <p class="text-bark-lighter mt-5 leading-relaxed font-light">No app store. No downloads. No sign-ups for attendees. Just share a link or display a QR code — your event page opens instantly in any browser.</p>
-          <div class="mt-8 flex flex-wrap justify-center gap-3">
-            <button onclick="showToast('Your event link will be here !  ; D')" class="bg-bark text-ivory text-sm font-medium px-6 py-3 rounded-full btn-pop hover:shadow-lg hover:shadow-bark/20 flex items-center gap-2">
-              <i data-lucide="link" class="w-4 h-4"></i> Copy Share Link
-            </button>
-            <button onclick="showToast('QR code downloaded!')" class="bg-ivory-dark text-bark text-sm font-medium px-6 py-3 rounded-full btn-pop border border-bark/10 flex items-center gap-2 hover:border-bark/20">
-              <i data-lucide="download" class="w-4 h-4"></i> Download QR
-            </button>
-          </div>
-          <div class="mt-8 flex items-center gap-4 p-4 bg-tea/8 rounded-2xl border border-tea/15 text-left">
-            <i data-lucide="smartphone" class="w-5 h-5 text-tea-dark shrink-0"></i>
-            <p class="text-sm text-bark-lighter">Works on <span class="font-medium text-bark">any device</span> with a browser — phones, tablets, laptops.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <div class="gold-divider max-w-4xl mx-auto"></div>
-
-  <!-- TESTIMONIALS -->
-  <section id="testimonials" class="py-24 lg:py-32 bg-ivory-dark/50">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="text-center mb-16 reveal">
-        <span class="text-xs font-medium tracking-widest uppercase text-gold-dark">Community</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Loved by <span class="font-semibold">Organizers</span></h2>
-      </div>
-      <div class="grid md:grid-cols-3 gap-6 max-w-5xl mx-auto">
-        <div class="reveal spotlight bg-ivory rounded-2xl p-7 border border-bark/5 hover:shadow-lg hover:shadow-bark/5 transition-shadow duration-500">
-          <div class="flex items-center gap-1 mb-4"><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i></div>
-          <p class="text-sm text-bark-lighter leading-relaxed mb-6">"SyncQ Events transformed how we run our annual tech fest. 3,200+ attendees, zero confusion about venues or schedules."</p>
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-full bg-terra/15 flex items-center justify-center text-sm font-medium text-terra-dark">A</div>
-            <div><p class="text-sm font-medium text-bark">Aman</p><p class="text-xs text-bark-lighter">Secretary, Technolympics</p></div>
-          </div>
-          <div class="flex gap-3 pt-4 border-t border-bark/5">
-            <div class="text-center flex-1"><p class="text-lg font-semibold text-bark">3.2K+</p><p class="text-[10px] text-bark-lighter">Attendees</p></div>
-            <div class="text-center flex-1"><p class="text-lg font-semibold text-tea-dark">98%</p><p class="text-[10px] text-bark-lighter">Satisfaction</p></div>
-          </div>
-        </div>
-        <div class="reveal reveal-delay-1 spotlight bg-ivory rounded-2xl p-7 border border-bark/5 hover:shadow-lg hover:shadow-bark/5 transition-shadow duration-500">
-          <div class="flex items-center gap-1 mb-4"><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i></div>
-          <p class="text-sm text-bark-lighter leading-relaxed mb-6">"The white-label feature let us match our branding perfectly. Attendees thought we built it in-house."</p>
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-full bg-gold/15 flex items-center justify-center text-sm font-medium text-gold-dark">PC</div>
-            <div><p class="text-sm font-medium text-bark">Pranay Chakravarty</p><p class="text-xs text-bark-lighter">ContraVault AI</p></div>
-          </div>
-          <div class="flex gap-3 pt-4 border-t border-bark/5">
-            <div class="text-center flex-1"><p class="text-lg font-semibold text-bark">5K+</p><p class="text-[10px] text-bark-lighter">Page Views</p></div>
-            <div class="text-center flex-1"><p class="text-lg font-semibold text-gold-dark">2.7K+</p><p class="text-[10px] text-bark-lighter">Total Scans</p></div>
-          </div>
-        </div>
-        <div class="reveal reveal-delay-2 spotlight bg-ivory rounded-2xl p-7 border border-bark/5 hover:shadow-lg hover:shadow-bark/5 transition-shadow duration-500">
-          <div class="flex items-center gap-1 mb-4"><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i><i data-lucide="star" class="w-4 h-4 fill-gold text-gold"></i></div>
-          <p class="text-sm text-bark-lighter leading-relaxed mb-6">"Real-time announcements saved us during a last-minute venue change. 95% of attendees saw the update within 30 seconds."</p>
-          <div class="flex items-center gap-3 mb-4">
-            <div class="w-10 h-10 rounded-full bg-tea/15 flex items-center justify-center text-sm font-medium text-tea-dark">RA</div>
-            <div><p class="text-sm font-medium text-bark">Rohan Aggarwal</p><p class="text-xs text-bark-lighter">Media Head, BGSC</p></div>
-          </div>
-          <div class="flex gap-3 pt-4 border-t border-bark/5">
-            <div class="text-center flex-1"><p class="text-lg font-semibold text-terra">95%</p><p class="text-[10px] text-bark-lighter">Reach Rate</p></div>
-            <div class="text-center flex-1"><p class="text-lg font-semibold text-tea-dark">30s</p><p class="text-[10px] text-bark-lighter">Delivery Time</p></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CTA -->
-  <section class="py-24 lg:py-32 relative overflow-hidden">
-    <div class="absolute inset-0 bg-gradient-to-br from-bark via-[#3D2417] to-terra-dark"></div>
-    <div class="absolute inset-0 bg-[url('data:image/svg+xml,%3Csvg%20width%3D%2260%22%20height%3D%2260%22%20viewBox%3D%220%200%2060%2060%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cg%20fill%3D%22none%22%20fill-rule%3D%22evenodd%22%3E%3Cg%20fill%3D%22%23ffffff%22%20fill-opacity%3D%220.05%22%3E%3Cpath%20d%3D%22M36%2034v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6%2034v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6%204V0H4v4H0v2h4v4h2V6h4V4H6z%22%2F%3E%3C%2Fg%3E%3C%2Fg%3E%3C%2Fsvg%3E')] opacity-50"></div>
-    <div class="animate-drift absolute top-0 left-1/4 w-96 h-96 bg-gold/15 rounded-full blur-[120px]"></div>
-    <div class="animate-drift-slow absolute bottom-0 right-1/4 w-72 h-72 bg-terra/25 rounded-full blur-[100px]"></div>
-    <div class="cta-particles pointer-events-none absolute inset-0" aria-hidden="true">
-      <span></span><span></span><span></span><span></span><span></span><span></span>
-    </div>
-    <div class="max-w-3xl mx-auto px-6 text-center relative">
-      <div class="reveal">
-        <h2 class="font-serif text-4xl md:text-6xl font-light text-white tracking-tight leading-tight">Launch Your First Digital Event<br>in <span class="shimmer-text font-semibold" style="--shimmer-base:#FFFFFF; --shimmer-hi:#E0C878;">5 Minutes.</span></h2>
-        <p class="text-white/80 mt-6 text-lg font-light max-w-xl mx-auto">No credit card. No coding. Just your event details and a vision — we handle the rest.</p>
-        <div class="mt-10 flex flex-wrap justify-center gap-4">
-          <a href="#early-access" data-magnetic class="group bg-gold text-bark text-base font-semibold px-8 py-4 rounded-full btn-pop btn-shine hover:shadow-xl hover:shadow-black/30 hover:bg-gold-light flex items-center gap-2">Start for Free <i data-lucide="arrow-right" class="w-5 h-5 transition-transform group-hover:translate-x-1"></i></a>
-          <a href="#features" class="bg-white/15 text-white text-sm font-medium px-8 py-4 rounded-full btn-pop border border-white/20 hover:bg-white/25 flex items-center gap-2 backdrop-blur-sm"><i data-lucide="play-circle" class="w-5 h-5"></i> Watch Demo</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- EARLY ACCESS FORM -->
-  <section id="early-access" class="py-24 lg:py-32 bg-ivory-dark/50">
-    <div class="max-w-xl mx-auto px-6">
-      <div class="reveal text-center mb-10">
-        <span class="text-xs font-medium tracking-widest uppercase text-gold-dark">Early Access</span>
-        <h2 class="font-serif text-4xl md:text-5xl font-light text-bark mt-4 tracking-tight">Join the <span class="font-semibold">Waitlist</span></h2>
-        <p class="text-bark-lighter mt-4 font-light">Be among the first to digitize your events with SyncQ.</p>
-      </div>
-      <div class="reveal bg-ivory rounded-3xl p-8 border border-bark/5 shadow-lg shadow-bark/5">
-        <form id="early-access-form" class="space-y-5">
-          <div>
-            <label class="block text-xs font-medium text-bark-lighter mb-2 uppercase tracking-wider">Full Name</label>
-            <input id="full-name" type="text" required placeholder="John Doe" class="w-full bg-ivory-dark border border-bark/10 rounded-xl px-4 py-3.5 text-sm text-bark placeholder-bark-lighter/50 focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold/50 transition-all">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-bark-lighter mb-2 uppercase tracking-wider">Phone Number</label>
-            <input id="phone-number" type="tel" required placeholder="9876543210" class="w-full bg-ivory-dark border border-bark/10 rounded-xl px-4 py-3.5 text-sm text-bark placeholder-bark-lighter/50 focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold/50 transition-all">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-bark-lighter mb-2 uppercase tracking-wider">Email Address</label>
-            <input id="email-address" type="email" required placeholder="name@email.com" class="w-full bg-ivory-dark border border-bark/10 rounded-xl px-4 py-3.5 text-sm text-bark placeholder-bark-lighter/50 focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold/50 transition-all">
-          </div>
-          <div>
-            <label class="block text-xs font-medium text-bark-lighter mb-2 uppercase tracking-wider">I am a...</label>
-            <div class="relative">
-              <select id="user-type" required class="w-full appearance-none bg-ivory-dark border border-bark/10 rounded-xl px-4 py-3.5 pr-11 text-sm text-bark focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold/50 transition-all">
-                <option value="" disabled selected>Select one</option>
-                <option value="Student Club Owner">Student Club Owner</option>
-                <option value="Event Organizer">Event Organizer</option>
-                <option value="Business">Business</option>
-                <option value="Other">Other</option>
-              </select>
-              <i data-lucide="chevron-down" class="pointer-events-none absolute right-4 top-1/2 h-4 w-4 -translate-y-1/2 text-bark-lighter"></i>
-            </div>
-            <div id="user-type-other-wrapper" class="other-user-type-wrapper">
-              <input id="user-type-other" type="text" placeholder="Please specify..." class="mt-3 w-full bg-ivory-dark border border-bark/10 rounded-xl px-4 py-3.5 text-sm text-bark placeholder-bark-lighter/50 focus:outline-none focus:ring-2 focus:ring-gold/30 focus:border-gold/50 transition-all">
-            </div>
-          </div>
-          <button id="submit-btn" type="submit" class="w-full bg-bark text-ivory text-base font-medium py-4 rounded-xl btn-pop hover:shadow-lg hover:shadow-bark/20 flex items-center justify-center gap-2 mt-2">
-            <i data-lucide="send" class="w-4 h-4"></i> Request Early Access
-          </button>
-        </form>
-        <div id="waitlist-success" class="hidden text-center py-4"></div>
-        <div id="add-another-entry-wrapper" class="hidden text-center mt-4">
-          <button id="add-another-entry-btn" class="text-sm text-gold-dark hover:text-gold font-medium transition-colors">+ Add another entry</button>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER -->
-  <footer class="bg-bark py-16">
-    <div class="max-w-7xl mx-auto px-6">
-      <div class="grid grid-cols-2 md:grid-cols-4 gap-10 mb-12">
-        <div class="col-span-2 md:col-span-1">
-          <a href="#" class="flex items-center gap-2.5 mb-4">
-            <div class="w-8 h-8 rounded-lg bg-gradient-to-br from-gold to-gold-dark flex items-center justify-center overflow-hidden">
-              <img src="images/favicon.png" alt="SyncQ logo" class="w-full h-full object-cover">
-            </div>
-            <span class="font-serif text-xl font-semibold text-ivory">SyncQ<span class="text-gold">Events</span></span>
-          </a>
-          <p class="text-sm text-white/55 leading-relaxed">Part of the SyncQ OS ecosystem. The operating system for student organizations.</p>
-          <div class="mt-4 flex items-center gap-3">
-            <a href="https://www.linkedin.com/company/syncqtechnologies" target="_blank" rel="noopener noreferrer" class="inline-flex w-9 h-9 rounded-full bg-white/5 items-center justify-center hover:bg-white/10 transition-colors" aria-label="LinkedIn">
-              <svg class="w-4 h-4 text-white/50" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" fill="currentColor" viewBox="0 0 24 24">
-                <path fill-rule="evenodd" d="M12.51 8.796v1.697a3.738 3.738 0 0 1 3.288-1.684c3.455 0 4.202 2.16 4.202 4.97V19.5h-3.2v-5.072c0-1.21-.244-2.766-2.128-2.766-1.827 0-2.139 1.317-2.139 2.676V19.5h-3.19V8.796h3.168ZM7.2 6.106a1.61 1.61 0 0 1-.988 1.483 1.595 1.595 0 0 1-1.743-.348A1.607 1.607 0 0 1 5.6 4.5a1.601 1.601 0 0 1 1.6 1.606Z" clip-rule="evenodd"/>
-                <path d="M7.2 8.809H4V19.5h3.2V8.809Z"/>
-              </svg>
-            </a>
-            <a href="mailto:info@syncqtech.com" class="inline-flex w-9 h-9 rounded-full bg-white/5 items-center justify-center hover:bg-white/10 transition-colors" aria-label="Mail Us">
-              <svg class="w-4 h-4 text-white/50" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" viewBox="0 0 24 24">
-                <path d="M17 6h-2V5h1a1 1 0 1 0 0-2h-2a1 1 0 0 0-1 1v2h-.541A5.965 5.965 0 0 1 14 10v4a1 1 0 1 1-2 0v-4c0-2.206-1.794-4-4-4-.075 0-.148.012-.22.028C7.686 6.022 7.596 6 7.5 6A4.505 4.505 0 0 0 3 10.5V16a1 1 0 0 0 1 1h7v3a1 1 0 0 0 1 1h2a1 1 0 0 0 1-1v-3h5a1 1 0 0 0 1-1v-6c0-2.206-1.794-4-4-4Zm-9 8.5H7a1 1 0 1 1 0-2h1a1 1 0 1 1 0 2Z"/>
-              </svg>
-            </a>
-          </div>
-        </div>
-        <div>
-          <p class="text-xs font-medium text-white/60 uppercase tracking-wider mb-4">Product</p>
-          <ul class="space-y-2.5">
-            <li><a href="#features" class="text-sm text-white/55 hover:text-gold transition-colors">Features</a></li>
-            <li><a href="#maps" class="text-sm text-white/55 hover:text-gold transition-colors">Interactive Maps</a></li>
-            <li><a href="#schedule" class="text-sm text-white/55 hover:text-gold transition-colors">Dynamic Schedule</a></li>
-            <li><a href="faq.html" class="text-sm text-white/55 hover:text-gold transition-colors">FAQ</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="text-xs font-medium text-white/60 uppercase tracking-wider mb-4">Company</p>
-          <ul class="space-y-2.5">
-            <li><a href="#" onclick="event.preventDefault(); showToast('Coming soon! We are working on this.'); return false;" class="text-sm text-white/55 hover:text-gold transition-colors">SyncQ OS</a></li>
-            <li><a href="#" onclick="event.preventDefault(); showToast('Coming soon! We are working on this.'); return false;" class="text-sm text-white/55 hover:text-gold transition-colors">About Us</a></li>
-            <li><a href="careers.html" class="text-sm text-white/55 hover:text-gold transition-colors">Careers</a></li>
-            <li><a href="https://www.linkedin.com/company/syncqtechnologies" target="_blank" rel="noopener noreferrer" class="text-sm text-white/55 hover:text-gold transition-colors">Contact us on LinkedIn</a></li>
-          </ul>
-        </div>
-        <div>
-          <p class="text-xs font-medium text-white/60 uppercase tracking-wider mb-4">Legal</p>
-          <ul class="space-y-2.5">
-            <li><a href="#" onclick="event.preventDefault(); showToast('Coming soon! We are working on this.'); return false;" class="text-sm text-white/55 hover:text-gold transition-colors">Privacy Policy</a></li>
-            <li><a href="#" onclick="event.preventDefault(); showToast('Coming soon! We are working on this.'); return false;" class="text-sm text-white/55 hover:text-gold transition-colors">Terms of Service</a></li>
-            <li><a href="#" onclick="event.preventDefault(); showToast('Coming soon! We are working on this.'); return false;" class="text-sm text-white/55 hover:text-gold transition-colors">Cookie Policy</a></li>
-          </ul>
-        </div>
-      </div>
-      <div class="border-t border-white/8 pt-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <p class="text-xs text-white/50">2026 SyncQ Technologies. All rights reserved.</p>
-        <div class="flex items-center gap-3 flex-wrap justify-center md:justify-end">
-          <a href="#" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-colors" aria-label="Top of page">
-            <i data-lucide="arrow-up" class="w-4 h-4"></i>
-            <span class="text-xs font-medium">Events</span>
-          </a>
-          <a href="faq.html" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-colors" aria-label="FAQ page">
-            <i data-lucide="circle-help" class="w-4 h-4"></i>
-            <span class="text-xs font-medium">FAQ</span>
-          </a>
-          <a href="#features" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-colors" aria-label="Middle of page">
-            <i data-lucide="layout-grid" class="w-4 h-4"></i>
-            <span class="text-xs font-medium">Features</span>
-          </a>
-          <a href="#early-access" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white/5 text-white/70 hover:bg-white/10 hover:text-white transition-colors" aria-label="CTA section">
-            <i data-lucide="sparkles" class="w-4 h-4"></i>
-            <span class="text-xs font-medium">Waitlist</span>
-          </a>
-        </div>
-      </div>
-    </div>
-  </footer>
-
-  <!-- ALL JAVASCRIPT -->
-  <script src="js/shared.js"></script>
-  <script src="js/index.js"></script>
+<script src="js/contact.js"></script>
 </body>
 </html>

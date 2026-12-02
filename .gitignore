@@ -1,4 +1,4 @@
 .env
 node_modules
 .codex
-AGENTS.md
+AGENTS.md.wrangler/

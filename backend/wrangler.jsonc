@@ -1,0 +1,11 @@
+{
+  "name": "syncqtech-website-contact",
+  "main": "contact.js",
+  "compatibility_date": "2026-11-01",
+  "workers_dev": true,
+  "d1_databases": [{
+    "binding": "DB",
+    "database_name": "syncqtech-website-inquiries",
+    "database_id": "094f3d93-3968-4021-aaa3-f5eb14a2945d"
+  }]
+}

@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS organizer_inquiries (
+  id INTEGER PRIMARY KEY,
+  organizer TEXT NOT NULL,
+  event TEXT NOT NULL,
+  contact TEXT NOT NULL,
+  message TEXT NOT NULL DEFAULT '',
+  created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
