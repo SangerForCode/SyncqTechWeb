@@ -3,6 +3,11 @@
   "main": "contact.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
+  "vars": { "CONTACT_ALERT_FROM": "website@syncqtech.com" },
+  "send_email": [{
+    "name": "CONTACT_ALERTS",
+    "allowed_destination_addresses": ["abhinav@syncqtech.com", "ayush@syncqtech.com"]
+  }],
   "d1_databases": [{
     "binding": "DB",
     "database_name": "syncqtech-website-inquiries",

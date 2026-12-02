@@ -1,9 +1,11 @@
+const ALERT_RECIPIENTS = ['abhinav@syncqtech.com', 'ayush@syncqtech.com'];
+
 function reply(body, status) {
   return Response.json(body, { status, headers: { 'Cache-Control': 'no-store' } });
 }
 
 export default {
-  async fetch(request, env) {
+  async fetch(request, env, ctx) {
     if (new URL(request.url).pathname !== '/api/contact') return reply({}, 404);
     if (request.method !== 'POST') return reply({ error: 'POST required' }, 405);
     if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') {
@@ -39,13 +41,23 @@ export default {
     if (!email && !phone) return reply({ error: 'Enter a valid email address or phone number.' }, 400);
     try {
       const normalized = email ? contact.toLowerCase() : contact.replace(/[^+0-9]/g, '');
-      await env.DB.prepare(`
+      const saved = await env.DB.prepare(`
         INSERT INTO organizer_inquiries (organizer, event, contact)
         SELECT '', '', ?1
         WHERE NOT EXISTS (
           SELECT 1 FROM organizer_inquiries WHERE contact = ?1 COLLATE NOCASE
         )
       `).bind(normalized).run();
+      if (saved.meta.changes) {
+        ctx.waitUntil(env.CONTACT_ALERTS.send({
+          from: env.CONTACT_ALERT_FROM,
+          to: ALERT_RECIPIENTS,
+          subject: 'New SyncQ Events inquiry',
+          text: 'Someone submitted the SyncQ Events contact form.\n\nEmail or phone: ' + contact
+        }).catch((error) => {
+          console.error('Contact alert delivery failed', saved.meta.last_row_id, error.code ?? error.name);
+        }));
+      }
     } catch {
       return reply({ error: 'Could not save inquiry' }, 503);
     }
