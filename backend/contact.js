@@ -9,13 +9,23 @@ export default {
     if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') {
       return reply({ error: 'Send JSON' }, 415);
     }
-    const { success } = await env.CONTACT_LIMIT.limit({ key: 'contact-submissions' });
-    if (!success) {
-      return Response.json({ error: 'Too many submissions. Please try again in a minute.' }, {
-        status: 429, headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' }
-      });
-    }
     if (Number(request.headers.get('Content-Length')) > 16384) return reply({}, 413);
+    try {
+      const [, admitted] = await env.DB.batch([
+        env.DB.prepare('DELETE FROM contact_attempts WHERE created_at <= unixepoch() - 3600'),
+        env.DB.prepare(`
+          INSERT INTO contact_attempts (created_at)
+          SELECT unixepoch() WHERE (SELECT COUNT(*) FROM contact_attempts) < 30
+        `)
+      ]);
+      if (!admitted.meta.changes) {
+        return Response.json({ error: 'Too many submissions. Please try again later.' }, {
+          status: 429, headers: { 'Cache-Control': 'no-store' }
+        });
+      }
+    } catch {
+      return reply({ error: 'Could not process inquiry' }, 503);
+    }
     let data;
     try {
       data = await request.json();

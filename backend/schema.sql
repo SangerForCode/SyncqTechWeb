@@ -8,3 +8,7 @@ CREATE TABLE IF NOT EXISTS organizer_inquiries (
 );
 
 CREATE INDEX IF NOT EXISTS inquiries_by_contact ON organizer_inquiries (contact COLLATE NOCASE);
+
+CREATE TABLE IF NOT EXISTS contact_attempts (
+  created_at INTEGER NOT NULL
+);
