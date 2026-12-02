@@ -821,7 +821,7 @@
 .ob.land { display: block; height: auto; min-height: 100vh; overflow: clip; }
 .land-first { display: grid; grid-template-rows: auto minmax(0, 1fr); min-height: clamp(640px, 100vh, 940px); }
 .land-hero { position: relative; z-index: 2; display: grid; justify-items: center; gap: 20px; padding: 56px 24px 0; text-align: center; animation: ob-in .5s var(--ease) both; }
-.land-brand { margin: 0; font: 600 1.5rem/1.1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.035em; }
+.land-brand { margin: 0; font: 600 clamp(2.25rem, 4vw, 3.5rem)/1.1 "Bricolage Grotesque", system-ui, sans-serif; letter-spacing: -.035em; }
 .land-brand em { color: var(--accent); font: italic 1.12em/1 "Instrument Serif", Georgia, serif; }
 .ob.land h1 { max-width: 20ch; font-family: "Bricolage Grotesque", system-ui, sans-serif; font-weight: 600; font-size: clamp(2.6rem, 5.6vw, 4.5rem); line-height: 1.02; letter-spacing: -.035em; text-wrap: balance; }
 .ob.land h1 em { position: relative; display: inline-block; font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; font-size: 1.12em; letter-spacing: -.01em; color: var(--accent); }
