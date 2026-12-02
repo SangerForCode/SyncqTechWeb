@@ -3,6 +3,11 @@
   "main": "contact.js",
   "compatibility_date": "2026-11-01",
   "workers_dev": true,
+  "ratelimits": [{
+    "name": "CONTACT_LIMIT",
+    "namespace_id": "72158431",
+    "simple": { "limit": 15, "period": 60 }
+  }],
   "d1_databases": [{
     "binding": "DB",
     "database_name": "syncqtech-website-inquiries",

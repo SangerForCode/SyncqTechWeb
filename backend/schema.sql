@@ -6,3 +6,5 @@ CREATE TABLE IF NOT EXISTS organizer_inquiries (
   message TEXT NOT NULL DEFAULT '',
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
+
+CREATE INDEX IF NOT EXISTS inquiries_by_contact ON organizer_inquiries (contact COLLATE NOCASE);

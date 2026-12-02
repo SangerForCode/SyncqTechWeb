@@ -11,7 +11,7 @@ document.querySelector('#contact-open').addEventListener('click', () => {
     error.textContent = '';
   }
   dialog.showModal();
-  if (!form.hidden) form.elements.organizer.focus();
+  if (!form.hidden) form.elements.contact.focus();
 });
 document.querySelector('#contact-close').addEventListener('click', () => dialog.close());
 
@@ -29,7 +29,7 @@ form.addEventListener('submit', async (event) => {
       body: JSON.stringify(details)
     });
     const result = await response.json();
-    if (response.status === 400) {
+    if (response.status === 400 || response.status === 429) {
       error.textContent = result.error;
       return;
     }

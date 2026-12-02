@@ -9,6 +9,12 @@ export default {
     if (request.headers.get('Content-Type')?.split(';')[0] !== 'application/json') {
       return reply({ error: 'Send JSON' }, 415);
     }
+    const { success } = await env.CONTACT_LIMIT.limit({ key: 'contact-submissions' });
+    if (!success) {
+      return Response.json({ error: 'Too many submissions. Please try again in a minute.' }, {
+        status: 429, headers: { 'Cache-Control': 'no-store', 'Retry-After': '60' }
+      });
+    }
     if (Number(request.headers.get('Content-Length')) > 16384) return reply({}, 413);
     let data;
     try {
@@ -16,22 +22,20 @@ export default {
     } catch {
       return reply({ error: 'Invalid JSON' }, 400);
     }
-    const details = {};
-    for (const [key, limit] of Object.entries({ organizer: 120, event: 160, contact: 254, message: 1500 })) {
-      const value = data?.[key] ?? (key === 'message' ? '' : null);
-      if (typeof value !== 'string' || value.length > limit || (key !== 'message' && !value.trim())) {
-        return reply({ error: 'Enter your name, event name and contact details within the field limits.' }, 400);
-      }
-      details[key] = value.trim();
-    }
-    const { organizer, event, contact, message } = details;
+    const contact = typeof data?.contact === 'string' ? data.contact.trim() : '';
+    if (contact.length > 254) return reply({ error: 'Contact details are too long.' }, 400);
     const email = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(contact);
     const phone = /^\+?[\d ()-]+$/.test(contact) && /^\d{7,15}$/.test(contact.replace(/\D/g, ''));
     if (!email && !phone) return reply({ error: 'Enter a valid email address or phone number.' }, 400);
     try {
-      await env.DB.prepare(
-        'INSERT INTO organizer_inquiries (organizer, event, contact, message) VALUES (?1, ?2, ?3, ?4)'
-      ).bind(organizer, event, contact, message).run();
+      const normalized = email ? contact.toLowerCase() : contact.replace(/[^+0-9]/g, '');
+      await env.DB.prepare(`
+        INSERT INTO organizer_inquiries (organizer, event, contact)
+        SELECT '', '', ?1
+        WHERE NOT EXISTS (
+          SELECT 1 FROM organizer_inquiries WHERE contact = ?1 COLLATE NOCASE
+        )
+      `).bind(normalized).run();
     } catch {
       return reply({ error: 'Could not save inquiry' }, 503);
     }
